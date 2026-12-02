@@ -25,7 +25,8 @@
    "base nautique du kelenn"
   ],
   "evenements": 1,
-  "a_placer": false
+  "a_placer": false,
+  "note": "Lieu fermé (distinct de la plage et de l'extérieur du Kelenn)."
  },
  {
   "id": "carantec--boulangerie-salon-de-the-pouliquen",
@@ -53,7 +54,15 @@
    "centre bourg"
   ],
   "evenements": 1,
-  "a_placer": true
+  "a_placer": true,
+  "type": "zone",
+  "contient": [
+   "carantec--place-de-la-liberation",
+   "carantec--place-de-la-republique",
+   "carantec--place-simone-veil",
+   "carantec--place-du-general-de-gaulle",
+   "carantec--jardin-du-verger"
+  ]
  },
  {
   "id": "carantec--cinema-l-etoile",
@@ -124,21 +133,8 @@
    "le verger"
   ],
   "evenements": 0,
-  "a_placer": true
- },
- {
-  "id": "carantec--kelenn-exterieur",
-  "nom": "Le Kelenn (extérieur)",
-  "commune": "Carantec",
-  "adresse": null,
-  "lat": 48.66915,
-  "lon": -3.91076,
-  "precision": "lieu",
-  "alias": [
-   "kelenn"
-  ],
-  "evenements": 1,
-  "a_placer": false
+  "a_placer": true,
+  "zone": "carantec--centre-bourg"
  },
  {
   "id": "carantec--mediatheque",
@@ -153,6 +149,21 @@
   ],
   "evenements": 1,
   "a_placer": false
+ },
+ {
+  "id": "carantec--place-simone-veil",
+  "nom": "Place Simone Veil",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": null,
+  "lon": null,
+  "precision": "commune",
+  "alias": [
+   "place simone veil"
+  ],
+  "evenements": 0,
+  "a_placer": true,
+  "zone": "carantec--centre-bourg"
  },
  {
   "id": "carantec--place-de-l-etoile",
@@ -180,7 +191,8 @@
    "place de la liberation"
   ],
   "evenements": 0,
-  "a_placer": true
+  "a_placer": true,
+  "zone": "carantec--centre-bourg"
  },
  {
   "id": "carantec--place-de-la-republique",
@@ -194,18 +206,37 @@
    "place de la republique"
   ],
   "evenements": 2,
-  "a_placer": true
+  "a_placer": true,
+  "zone": "carantec--centre-bourg"
+ },
+ {
+  "id": "carantec--place-du-general-de-gaulle",
+  "nom": "Place du Général de Gaulle",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": null,
+  "lon": null,
+  "precision": "commune",
+  "alias": [
+   "place du general de gaulle",
+   "place general de gaulle"
+  ],
+  "evenements": 0,
+  "a_placer": true,
+  "zone": "carantec--centre-bourg"
  },
  {
   "id": "carantec--plage-du-kelenn",
-  "nom": "Plage du Kelenn",
+  "nom": "Plage et extérieur du Kelenn",
   "commune": "Carantec",
   "adresse": null,
   "lat": 48.66911,
   "lon": -3.90996,
   "precision": "lieu",
   "alias": [
-   "plage du kelenn"
+   "plage du kelenn",
+   "exterieur du kelenn",
+   "kelenn exterieur"
   ],
   "evenements": 1,
   "a_placer": false
@@ -261,10 +292,12 @@
   "lon": -3.91076,
   "precision": "lieu",
   "alias": [
-   "salle du kelenn"
+   "salle du kelenn",
+   "kelenn"
   ],
-  "evenements": 4,
-  "a_placer": false
+  "evenements": 5,
+  "a_placer": false,
+  "note": "Salle protégée qui accueille les événements."
  },
  {
   "id": "carantec--salle-du-menneyer",
