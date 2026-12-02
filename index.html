@@ -847,7 +847,7 @@ function evHTML(e){
 }
 
 function buildStrip(){
-  const start=pd("2026-11-02"), end=pd("2026-12-31"); let h="";
+  const start=pd("2026-11-02"), end=pd("2027-12-31"); let h="";
   for(let dt=new Date(start); dt<=end; dt.setDate(dt.getDate()+1)){
     const d=iso(dt), n=EV.filter(e=>e.d===d).length;
     const dots = n? "<i></i>".repeat(Math.min(3,Math.ceil(n/2))) : "";
@@ -877,7 +877,7 @@ function renderDay(){
       <div><b>Passage vers l'île Callot</b>
       <div class="slots">${c.slots.length?c.slots.map(s=>`<span class="slot">${s}</span>`).join(""):'<span class="slot">Pas de passage (coefficient trop faible)</span>'}</div>
       <small>Coefficient ${c.coef.replace(","," / ")} · horaires indicatifs, selon la météo · source : Office de tourisme Baie de Morlaix (Shom)</small></div></div>`;
-  } else $("#callotDay").innerHTML="";
+  } else $("#callotDay").innerHTML = sel>"2026-12-31" ? `<div class="callot none"><img src="img/callot.jpg" alt=""><div><b>Passage vers l'île Callot</b><small>Horaires 2027 à venir : l'Office de tourisme Baie de Morlaix les publie fin décembre.</small></div></div>` : "";
   // Événements
   const {dated,weekly}=eventsFor(sel);
   const periods = PERIODS.filter(p=>sel>=p.from&&sel<=p.to);
