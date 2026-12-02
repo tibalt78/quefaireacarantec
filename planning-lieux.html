@@ -37,7 +37,7 @@ details{margin-top:26px}
 <div class="tabs" id="tabs"></div>
 <div class="chips" id="lieux"></div>
 <div id="fenw"><select id="fen"><option value="28">4 prochaines semaines</option><option value="90">3 prochains mois</option><option value="365" selected>Jusqu'au 31/12/2027</option></select></div>
-<div id="calw"><div class="mois"><button id="pm">‹</button><b id="mt"></b><button id="nm">›</button></div><div class="leg"><span><i style="background:#cfe8d9"></i>libre</span><span><i style="background:#f0a23b"></i>une partie des salles</span><span><i style="background:#d6453d"></i>occupé</span><span>barres : matin · après-midi · soir</span></div><div class="cal" id="cal"></div><div class="det" id="det"></div></div><div class="nb" id="nb"></div><div id="liste"></div>
+<div id="calw"><div class="mois"><button id="pm">‹</button><b id="mt"></b><button id="nm">›</button></div><div class="leg"><span><i style="background:#cfe8d9"></i>libre</span><span><i style="background:#f0a23b"></i>une partie des salles</span><span><i style="background:#d6453d"></i>occupé</span><span>orange : aussi la veille au soir (installation) · barres : matin · après-midi · soir</span></div><div class="cal" id="cal"></div><div class="det" id="det"></div></div><div class="nb" id="nb"></div><div id="liste"></div>
 <details><summary>Événements de Carantec sans lieu précis (non classés)</summary><div id="sans"></div></details>
 </div>
 <script>
@@ -88,7 +88,11 @@ $("#lieux").onclick=e=>{const b=e.target.closest("button");if(!b)return;filtre=b
 $("#fen").onchange=rendu;
 const SL=[[0,720],[720,1080],[1080,1440]];
 function creneau(e){const a=hm(e.h);if(a==null)return[0,1440];let b=hm(e.f);if(b==null||b<=a)b=a+120;return[a,b]}
-function occ(d){const m={};for(const e of evJour(d)){const x=lieuDe(e);if(!x||!dans(x)||(filtre&&x.id!==filtre)||e.annule)continue;const [a,b]=creneau(e);(m[x.id]=m[x.id]||[]).push({e,a,b})}return m}
+function veille(d){const t=pd(d);t.setDate(t.getDate()+1);return iso(t)}
+function occ(d){const m={};const ajout=(e,a,b,inst)=>{const x=lieuDe(e);if(!x||!dans(x)||(filtre&&x.id!==filtre)||e.annule)return;(m[x.id]=m[x.id]||[]).push({e,a,b,inst})};
+  for(const e of evJour(d)){if(e.reg){const [a,b]=creneau(e);ajout(e,a,b,false)}else ajout(e,0,1440,false)}
+  for(const e of evJour(veille(d)))if(!e.reg)ajout(e,1080,1440,true);
+  return m}
 function calendrier(){
   const salle=vue==="salles";$("#calw").style.display=salle?"":"none";$("#fenw").style.display=salle?"none":"";$("#liste").style.display=salle?"none":"";
   if(!salle)return;
@@ -97,13 +101,13 @@ function calendrier(){
   let h="LMMJVSD".split("").map(c=>`<div class="e">${c}</div>`).join("");
   for(let k=0;k<dec;k++)h+='<div class="c pas"></div>';
   for(let j=1;j<=nb;j++){const d=iso(new Date(y,mo,j));const o=occ(d);
-    const bars=SL.map(([a,b])=>{const c=Object.values(o).filter(v=>v.some(z=>z.a<b&&z.b>a)).length;return`<i class="${c===0?"":c>=n?"o":"p"}"></i>`}).join("");
+    const bars=SL.map(([a,b])=>{const ls=Object.values(o).map(v=>v.filter(z=>z.a<b&&z.b>a)).filter(v=>v.length);const full=ls.filter(v=>v.some(z=>!z.inst)).length;return`<i class="${ls.length===0?"":full>=n?"o":"p"}"></i>`}).join("");
     h+=`<button class="c${d===jourSel?" sel":""}${d===TODAY?" auj":""}" data-d="${d}"><b>${j}</b><div class="cr">${bars}</div></button>`}
   $("#cal").innerHTML=h;detail();
 }
 function detail(){const o=occ(jourSel),dt=pd(jourSel);let h=`<div class="j" style="position:static">${JOURS[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()]}</div>`;
   const ls=filtre?LIEUX.filter(x=>x.id===filtre):LIEUX.filter(dans);
-  for(const x of ls){const v=o[x.id];h+=`<div class="ev"><div class="h" style="color:${v?"#d6453d":"#2f8a7d"}">${v?"Occupée":"Libre"}</div><div><div class="t">${esc(x.nom)}</div>${(v||[]).map(z=>`<div class="reg">${esc(z.e.h||"journée")}${z.e.f?"→"+esc(z.e.f):""} · ${esc(z.e.t)}${z.e.reg?" 🔁":""}</div>`).join("")}</div></div>`}
+  for(const x of ls){const v=o[x.id];h+=`<div class="ev"><div class="h" style="color:${!v?"#2f8a7d":v.every(z=>z.inst)?"#d98a1f":"#d6453d"}">${!v?"Libre":v.every(z=>z.inst)?"Installation":"Occupée"}</div><div><div class="t">${esc(x.nom)}</div>${(v||[]).map(z=>`<div class="reg">${z.inst?"Veille au soir · installation pour demain : ":(z.e.reg?"":"Journée entière · ")+esc(z.e.h||"journée")+(z.e.f?"→"+esc(z.e.f):"")+" · "}${esc(z.e.t)}${z.e.reg?" 🔁":""}</div>`).join("")}</div></div>`}
   $("#det").innerHTML=h}
 $("#cal").onclick=e=>{const b=e.target.closest(".c[data-d]");if(!b)return;jourSel=b.dataset.d;calendrier()};
 $("#pm").onclick=()=>{mois=new Date(mois.getFullYear(),mois.getMonth()-1,1);calendrier()};
