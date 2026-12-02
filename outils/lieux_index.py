@@ -21,8 +21,12 @@ src = open(os.path.join(RACINE, "index.html"), encoding="utf-8").read()
 lieux = json.load(open(os.path.join(RACINE, "lieux.json"), encoding="utf-8"))
 def lieu_de(c, l):
     c = re.sub(r" \(.*\)", "", c); t = n(l)
+    best, long = None, 0   # l'alias le plus long l'emporte (« salle du kelenn » avant « kelenn »)
     for x in lieux:
-        if x["commune"] == c and any(a and a in t for a in x["alias"]): return x
+        if x["commune"] != c: continue
+        for a in x["alias"]:
+            if a and a in t and len(a) > long: best, long = x, len(a)
+    return best
 cpt = collections.Counter(); nouveaux = collections.Counter(); sans = collections.Counter(); total = 0; hors = 0
 for nom in ("EV", "WEEKLY", "PERIODS", "PERMA"):
     for e in tableau(src, nom):

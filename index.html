@@ -822,7 +822,9 @@ let LIEUX=[];
 function lieuDe(e){
   if(!e||e.c!=="Carantec")return null;
   const t=normA(e.l||"").replace(/[^a-z0-9]+/g," ").trim();
-  return LIEUX.find(x=>x.alias.some(a=>a&&t.includes(a)))||null;
+  let best=null,long=0; /* l'alias le plus long l'emporte */
+  for(const x of LIEUX)for(const a of x.alias)if(a&&t.includes(a)&&a.length>long){best=x;long=a.length}
+  return best;
 }
 fetch("lieux.json").then(r=>r.ok?r.json():[]).then(d=>{LIEUX=d}).catch(()=>{});
 

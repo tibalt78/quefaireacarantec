@@ -112,6 +112,35 @@
   "a_placer": false
  },
  {
+  "id": "carantec--jardin-du-verger",
+  "nom": "Jardin du Verger",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": null,
+  "lon": null,
+  "precision": "commune",
+  "alias": [
+   "jardin du verger",
+   "le verger"
+  ],
+  "evenements": 0,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--kelenn-exterieur",
+  "nom": "Le Kelenn (extérieur)",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66915,
+  "lon": -3.91076,
+  "precision": "lieu",
+  "alias": [
+   "kelenn"
+  ],
+  "evenements": 1,
+  "a_placer": false
+ },
+ {
   "id": "carantec--mediatheque",
   "nom": "Médiathèque",
   "commune": "Carantec",
@@ -137,6 +166,20 @@
    "place de l etoile"
   ],
   "evenements": 3,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--place-de-la-liberation",
+  "nom": "Place de la Libération",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": null,
+  "lon": null,
+  "precision": "commune",
+  "alias": [
+   "place de la liberation"
+  ],
+  "evenements": 0,
   "a_placer": true
  },
  {
@@ -218,10 +261,9 @@
   "lon": -3.91076,
   "precision": "lieu",
   "alias": [
-   "kelenn",
    "salle du kelenn"
   ],
-  "evenements": 5,
+  "evenements": 4,
   "a_placer": false
  },
  {
