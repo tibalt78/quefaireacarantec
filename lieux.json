@@ -11,7 +11,8 @@
    "bar des sports bds"
   ],
   "evenements": 2,
-  "a_placer": false
+  "a_placer": false,
+  "usage": "salle"
  },
  {
   "id": "carantec--base-nautique-du-kelenn",
@@ -26,7 +27,8 @@
   ],
   "evenements": 1,
   "a_placer": false,
-  "note": "Lieu fermé (distinct de la plage et de l'extérieur du Kelenn)."
+  "note": "Lieu fermé (distinct de la plage et de l'extérieur du Kelenn).",
+  "usage": "salle"
  },
  {
   "id": "carantec--boulangerie-salon-de-the-pouliquen",
@@ -40,7 +42,8 @@
    "boulangerie salon de the pouliquen"
   ],
   "evenements": 1,
-  "a_placer": true
+  "a_placer": true,
+  "usage": "salle"
  },
  {
   "id": "carantec--centre-bourg",
@@ -62,7 +65,8 @@
    "carantec--place-simone-veil",
    "carantec--place-du-general-de-gaulle",
    "carantec--jardin-du-verger"
-  ]
+  ],
+  "usage": "exterieur"
  },
  {
   "id": "carantec--cinema-l-etoile",
@@ -76,7 +80,8 @@
    "cinema l etoile"
   ],
   "evenements": 18,
-  "a_placer": false
+  "a_placer": false,
+  "usage": "salle"
  },
  {
   "id": "carantec--espace-andre-jacq",
@@ -90,7 +95,8 @@
    "espace andre jacq"
   ],
   "evenements": 1,
-  "a_placer": false
+  "a_placer": false,
+  "usage": "salle"
  },
  {
   "id": "carantec--foyer-pour-tous",
@@ -104,7 +110,8 @@
    "foyer pour tous"
   ],
   "evenements": 2,
-  "a_placer": true
+  "a_placer": true,
+  "usage": "salle"
  },
  {
   "id": "carantec--ho-penn-bar",
@@ -118,7 +125,8 @@
    "ho penn bar"
   ],
   "evenements": 1,
-  "a_placer": false
+  "a_placer": false,
+  "usage": "salle"
  },
  {
   "id": "carantec--jardin-du-verger",
@@ -134,7 +142,8 @@
   ],
   "evenements": 0,
   "a_placer": true,
-  "zone": "carantec--centre-bourg"
+  "zone": "carantec--centre-bourg",
+  "usage": "exterieur"
  },
  {
   "id": "carantec--mediatheque",
@@ -148,7 +157,8 @@
    "mediatheque"
   ],
   "evenements": 1,
-  "a_placer": false
+  "a_placer": false,
+  "usage": "salle"
  },
  {
   "id": "carantec--place-simone-veil",
@@ -163,7 +173,8 @@
   ],
   "evenements": 0,
   "a_placer": true,
-  "zone": "carantec--centre-bourg"
+  "zone": "carantec--centre-bourg",
+  "usage": "exterieur"
  },
  {
   "id": "carantec--place-de-l-etoile",
@@ -177,7 +188,8 @@
    "place de l etoile"
   ],
   "evenements": 3,
-  "a_placer": true
+  "a_placer": true,
+  "usage": "exterieur"
  },
  {
   "id": "carantec--place-de-la-liberation",
@@ -192,7 +204,8 @@
   ],
   "evenements": 0,
   "a_placer": true,
-  "zone": "carantec--centre-bourg"
+  "zone": "carantec--centre-bourg",
+  "usage": "exterieur"
  },
  {
   "id": "carantec--place-de-la-republique",
@@ -207,7 +220,8 @@
   ],
   "evenements": 2,
   "a_placer": true,
-  "zone": "carantec--centre-bourg"
+  "zone": "carantec--centre-bourg",
+  "usage": "exterieur"
  },
  {
   "id": "carantec--place-du-general-de-gaulle",
@@ -223,7 +237,8 @@
   ],
   "evenements": 0,
   "a_placer": true,
-  "zone": "carantec--centre-bourg"
+  "zone": "carantec--centre-bourg",
+  "usage": "exterieur"
  },
  {
   "id": "carantec--plage-du-kelenn",
@@ -239,7 +254,8 @@
    "kelenn exterieur"
   ],
   "evenements": 1,
-  "a_placer": false
+  "a_placer": false,
+  "usage": "exterieur"
  },
  {
   "id": "carantec--salle-maurice-guyomard",
@@ -253,7 +269,8 @@
    "salle maurice guyomard"
   ],
   "evenements": 16,
-  "a_placer": false
+  "a_placer": false,
+  "usage": "salle"
  },
  {
   "id": "carantec--salle-de-bridge",
@@ -267,7 +284,8 @@
    "salle de bridge"
   ],
   "evenements": 1,
-  "a_placer": true
+  "a_placer": true,
+  "usage": "salle"
  },
  {
   "id": "carantec--salle-de-l-ile-aux-dames",
@@ -281,7 +299,8 @@
    "salle de l ile aux dames"
   ],
   "evenements": 6,
-  "a_placer": true
+  "a_placer": true,
+  "usage": "salle"
  },
  {
   "id": "carantec--salle-du-kelenn",
@@ -297,7 +316,8 @@
   ],
   "evenements": 5,
   "a_placer": false,
-  "note": "Salle protégée qui accueille les événements."
+  "note": "Salle protégée qui accueille les événements.",
+  "usage": "salle"
  },
  {
   "id": "carantec--salle-du-menneyer",
@@ -311,7 +331,8 @@
    "salle du menneyer"
   ],
   "evenements": 2,
-  "a_placer": false
+  "a_placer": false,
+  "usage": "salle"
  },
  {
   "id": "carantec--stade-jean-madec",
@@ -325,7 +346,8 @@
    "stade jean madec"
   ],
   "evenements": 2,
-  "a_placer": true
+  "a_placer": true,
+  "usage": "exterieur"
  },
  {
   "id": "carantec--ecole-des-cormorans",
@@ -339,6 +361,7 @@
    "ecole des cormorans"
   ],
   "evenements": 1,
-  "a_placer": true
+  "a_placer": true,
+  "usage": "salle"
  }
 ]
