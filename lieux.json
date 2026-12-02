@@ -1,0 +1,269 @@
+[
+ {
+  "id": "carantec--bar-des-sports-bds",
+  "nom": "Bar des Sports (BDS)",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66878,
+  "lon": -3.91477,
+  "precision": "lieu",
+  "alias": [
+   "bar des sports bds"
+  ],
+  "evenements": 2,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--base-nautique-du-kelenn",
+  "nom": "Base nautique du Kelenn",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66911,
+  "lon": -3.90996,
+  "precision": "lieu",
+  "alias": [
+   "base nautique du kelenn"
+  ],
+  "evenements": 1,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--boulangerie-salon-de-the-pouliquen",
+  "nom": "Boulangerie-salon de thé Pouliquen",
+  "commune": "Carantec",
+  "adresse": "place de la Libération",
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "boulangerie salon de the pouliquen"
+  ],
+  "evenements": 1,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--centre-bourg",
+  "nom": "Centre-bourg",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "centre bourg"
+  ],
+  "evenements": 1,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--cinema-l-etoile",
+  "nom": "Cinéma L'Étoile",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66724,
+  "lon": -3.91234,
+  "precision": "lieu",
+  "alias": [
+   "cinema l etoile"
+  ],
+  "evenements": 18,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--espace-andre-jacq",
+  "nom": "Espace André-Jacq",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66795,
+  "lon": -3.91465,
+  "precision": "lieu",
+  "alias": [
+   "espace andre jacq"
+  ],
+  "evenements": 1,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--foyer-pour-tous",
+  "nom": "Foyer pour tous",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "foyer pour tous"
+  ],
+  "evenements": 2,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--ho-penn-bar",
+  "nom": "Ho' Penn Bar",
+  "commune": "Carantec",
+  "adresse": "34 rue Pasteur",
+  "lat": 48.66617,
+  "lon": -3.91597,
+  "precision": "lieu",
+  "alias": [
+   "ho penn bar"
+  ],
+  "evenements": 1,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--mediatheque",
+  "nom": "Médiathèque",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66776,
+  "lon": -3.91476,
+  "precision": "lieu",
+  "alias": [
+   "mediatheque"
+  ],
+  "evenements": 1,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--place-de-l-etoile",
+  "nom": "Place de l'Étoile",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "place de l etoile"
+  ],
+  "evenements": 3,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--place-de-la-republique",
+  "nom": "Place de la République",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "place de la republique"
+  ],
+  "evenements": 2,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--plage-du-kelenn",
+  "nom": "Plage du Kelenn",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66911,
+  "lon": -3.90996,
+  "precision": "lieu",
+  "alias": [
+   "plage du kelenn"
+  ],
+  "evenements": 1,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--salle-maurice-guyomard",
+  "nom": "Salle Maurice-Guyomard",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.6592,
+  "lon": -3.9138,
+  "precision": "lieu",
+  "alias": [
+   "salle maurice guyomard"
+  ],
+  "evenements": 16,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--salle-de-bridge",
+  "nom": "Salle de bridge",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "salle de bridge"
+  ],
+  "evenements": 1,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--salle-de-l-ile-aux-dames",
+  "nom": "Salle de l'Île aux Dames",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "salle de l ile aux dames"
+  ],
+  "evenements": 6,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--salle-du-kelenn",
+  "nom": "Salle du Kelenn",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66915,
+  "lon": -3.91076,
+  "precision": "lieu",
+  "alias": [
+   "kelenn",
+   "salle du kelenn"
+  ],
+  "evenements": 5,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--salle-du-menneyer",
+  "nom": "Salle du Menneyer",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.65831,
+  "lon": -3.91283,
+  "precision": "lieu",
+  "alias": [
+   "salle du menneyer"
+  ],
+  "evenements": 2,
+  "a_placer": false
+ },
+ {
+  "id": "carantec--stade-jean-madec",
+  "nom": "Stade Jean-Madec",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "stade jean madec"
+  ],
+  "evenements": 2,
+  "a_placer": true
+ },
+ {
+  "id": "carantec--ecole-des-cormorans",
+  "nom": "École des Cormorans",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "ecole des cormorans"
+  ],
+  "evenements": 1,
+  "a_placer": true
+ }
+]

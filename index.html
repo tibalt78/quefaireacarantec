@@ -817,6 +817,15 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-asso]");
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")fermerAsso()});
 fetch("associations.json").then(r=>r.ok?r.json():[]).then(d=>{ASSOS=d.map(a=>({...a,_k:[a.nom.replace(/ \(.*\)/,""),...(a.alias||[])].map(normA)}));renderDay()}).catch(()=>{});
 
+/* Index des lieux de Carantec (lieux.json) : lieuDe(e) renvoie le lieu d'un événement (base des futurs calendriers par lieu) */
+let LIEUX=[];
+function lieuDe(e){
+  if(!e||e.c!=="Carantec")return null;
+  const t=normA(e.l||"").replace(/[^a-z0-9]+/g," ").trim();
+  return LIEUX.find(x=>x.alias.some(a=>a&&t.includes(a)))||null;
+}
+fetch("lieux.json").then(r=>r.ok?r.json():[]).then(d=>{LIEUX=d}).catch(()=>{});
+
 function evHTML(e){
   const C=CATS[e.k];
   const time = e.h + (e.f?`<small>→ ${e.f}</small>`:"");
