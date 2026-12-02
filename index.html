@@ -808,7 +808,7 @@ function assoHTML(e){return assosDe(e).map(a=>`<button type="button" class="tag 
 function ouvrirAsso(id){
   const a=ASSOS.find(x=>x.id===id); if(!a)return;
   let d=a.descriptif||""; if(d.length>240) d=d.slice(0,237).replace(/\s+\S*$/,"")+"…";
-  $("#sheet").innerHTML=`<h3>${esc(a.nom)}</h3><div class="cat">${esc(a.categorie)}</div><p>${esc(d)}</p><div class="act">${a.site?`<a class="gris" href="${esc(a.site)}" target="_blank" rel="noopener">Site web</a>`:""}<a href="associations.html#${a.id}">Fiche complète →</a><button type="button" class="gris" id="sheetX">Fermer</button></div>`;
+  $("#sheet").innerHTML=`<h3>${esc(a.nom)}</h3><div class="cat">${esc(a.categorie)} · ${a.type==="initiative"?"Initiative":"Association"}</div><p>${esc(d)}</p><div class="act">${a.site?`<a class="gris" href="${esc(a.site)}" target="_blank" rel="noopener">Site web</a>`:""}<a href="associations.html#${a.id}">Fiche complète →</a><button type="button" class="gris" id="sheetX">Fermer</button></div>`;
   $("#sheet").style.display=$("#sheetFond").style.display="block";
   $("#sheetX").onclick=fermerAsso;
 }

@@ -9,7 +9,8 @@
   "maj": "2026-11-13",
   "alias": [
    "association artistique"
-  ]
+  ],
+  "type": "association"
  },
  {
   "id": "bridge-club",
@@ -21,7 +22,8 @@
   "maj": "2026-11-13",
   "alias": [
    "bridge"
-  ]
+  ],
+  "type": "association"
  },
  {
   "id": "carantec-culture",
@@ -30,7 +32,8 @@
   "descriptif": "Organise de mi-septembre à mi-mai des événements culturels : concerts, conférences, pièces de théâtre. Contribue aux animations municipales. Tarif préférentiel pour les adhérents.",
   "site": "https://www.carantecculture.com/",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "cinema-l-etoile",
@@ -40,7 +43,8 @@
   "site": "https://www.cinema-etoile-carantec.fr/",
   "valide": false,
   "maj": "2026-11-13",
-  "pastille": false
+  "pastille": false,
+  "type": "association"
  },
  {
   "id": "creations-et-peinture",
@@ -49,7 +53,8 @@
   "descriptif": "Loisirs créatifs dans une ambiance conviviale : sculpture sur terre, peinture sur porcelaine, patchwork, cartonnage, encadrement, broderie, aquarelle. Activités au 6 bis rue Albert Louppe, à l'étage.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "informatique-club",
@@ -58,7 +63,8 @@
   "descriptif": "Formations informatiques sur PC, Mac et tablettes pour les Carantécois et les habitants des communes voisines : initiation Windows, Mac, LibreOffice, et cours de perfectionnement.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "kerga",
@@ -67,7 +73,8 @@
   "descriptif": "Fondée en 2017 : mise en valeur du travail du peintre Charles de Kergariou (1899-1956), dit Kerga, constitution d'un fonds de documentation et inventaire de ses œuvres.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "les-amis-de-carantec",
@@ -76,7 +83,8 @@
   "descriptif": "Protection des sites et de la culture carantécoise.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "les-amis-du-musee-maritime",
@@ -85,7 +93,8 @@
   "descriptif": "Exposition d'objets remontés de l'épave de l'Alcide (corsaire malouin naufragé à Carantec en 1747), de maquettes et d'objets de marine ; second thème : les évasions par mer pendant la Seconde Guerre mondiale.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "pattes-a-caisse",
@@ -94,7 +103,8 @@
   "descriptif": "Fanfare de la Baie de Morlaix. Répétitions le dimanche soir au Club Nautique.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "printemps-musical-ad-lib",
@@ -103,7 +113,8 @@
   "descriptif": "Festival au week-end de la Pentecôte, à Carantec et dans le Pays de Morlaix, associant musique classique et musique groove.",
   "site": "https://www.musiquesadlib.com/",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "salon-des-arts",
@@ -112,7 +123,8 @@
   "descriptif": "Organisation de manifestations artistiques pour peintres, sculpteurs et plasticiens : Salon d'été et Salon d'hiver.",
   "site": "https://www.salonartcarantec.com",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "stravinsky-carantec",
@@ -121,7 +133,8 @@
   "descriptif": "Événements artistiques et culturels autour de Stravinsky, encourageant l'audace dans la création musicale.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "theatre-des-cormorans",
@@ -130,7 +143,8 @@
   "descriptif": "Ateliers de théâtre de l'Amicale Laïque, depuis 1995, encadrés par des bénévoles : 4 ateliers enfants (mercredi 13h30 et 14h45, samedi 10h-12h) et un atelier adultes (lundi 20h-22h). École maternelle Les Cormorans et Cinéma L'Étoile.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "train-fatal",
@@ -139,7 +153,8 @@
   "descriptif": "Créée en 2011 : création et diffusion de spectacles vivants, performances artistiques, expositions d'arts plastiques et graphiques ; mises en scène de théâtre sous le nom Compagnie Train Fatal depuis 2023.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "amicale-de-la-boule-plombee",
@@ -172,7 +187,8 @@
     "p": ""
    }
   ],
-  "note": "À partir de 14h. Contact : mousseteric9@gmail.com"
+  "note": "À partir de 14h. Contact : mousseteric9@gmail.com",
+  "type": "association"
  },
  {
   "id": "association-sportive-du-golf",
@@ -181,7 +197,8 @@
   "descriptif": "Association des joueurs du Golf de la Baie de Morlaix : compétitions, animations et école de golf. 502 licenciés au 31/12/2023.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "carantec-rando",
@@ -190,7 +207,8 @@
   "descriptif": "Marches d'une quinzaine de kilomètres, 2 par mois, en principe le lundi, de septembre à juin, avec pique-nique tiré du sac.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "carantec-tennis-de-table",
@@ -221,7 +239,8 @@
     "p": ""
    }
   ],
-  "note": "Compétition et loisir, tous niveaux, débutants bienvenus. Matchs à domicile annoncés sur la page Facebook du club. Contact : carantectt@gmail.com"
+  "note": "Compétition et loisir, tous niveaux, débutants bienvenus. Matchs à domicile annoncés sur la page Facebook du club. Contact : carantectt@gmail.com",
+  "type": "association"
  },
  {
   "id": "es-carantec-henvic-football",
@@ -233,7 +252,8 @@
   "maj": "2026-11-13",
   "alias": [
    "entente carantec-henvic"
-  ]
+  ],
+  "type": "association"
  },
  {
   "id": "gymnastique-pour-tous",
@@ -360,7 +380,8 @@
     "p": ""
    }
   ],
-  "note": "Programme 2026-2027 de l'association. Pas de cours pendant les vacances scolaires. Chaussures adaptées et tapis personnel. Tarifs (document de l'association) : cotisation annuelle 25 € ; gym 75 € le 1er cours, pilates 95 €, step 75 €, 45 € par cours supplémentaire ; yoga 1h 95 €, 1h30 145 €. Contact : carantecgympourtous2@gmail.com"
+  "note": "Programme 2026-2027 de l'association. Pas de cours pendant les vacances scolaires. Chaussures adaptées et tapis personnel. Tarifs (document de l'association) : cotisation annuelle 25 € ; gym 75 € le 1er cours, pilates 95 €, step 75 €, 45 € par cours supplémentaire ; yoga 1h 95 €, 1h30 145 €. Contact : carantecgympourtous2@gmail.com",
+  "type": "association"
  },
  {
   "id": "la-p-tite-raquette-carantecoise",
@@ -369,7 +390,8 @@
   "descriptif": "Tennis et autres sports en loisir, sans compétition. Jumelée avec le club de Wimbledon (Londres) ; organise des tournois.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "le-tao-du-dragon-celtik",
@@ -378,7 +400,8 @@
   "descriptif": "Taekwondo, self-défense, boxe coréenne. Baby (dès 4 ans), enfants, ados, adultes.",
   "site": "https://letaodudragonceltik.over-blog.com/",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "marche-nordique",
@@ -411,7 +434,8 @@
     "p": ""
    }
   ],
-  "note": "Gratuite et ouverte à tous. Contacts : Nicole Ségalen-Hamon (06 88 31 74 09) ou Marc Girard (06 72 90 20 34)."
+  "note": "Gratuite et ouverte à tous. Contacts : Nicole Ségalen-Hamon (06 88 31 74 09) ou Marc Girard (06 72 90 20 34).",
+  "type": "initiative"
  },
  {
   "id": "societe-de-chasse-la-conservatrice",
@@ -420,7 +444,8 @@
   "descriptif": "Régulation du gibier à Carantec ; la chasse comme loisir et comme sport.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "taule-carantec-handball-tch",
@@ -476,7 +501,8 @@
     "n": "Instagram",
     "u": "https://www.instagram.com/taulecarantechandball"
    }
-  ]
+  ],
+  "type": "association"
  },
  {
   "id": "tennis-club-des-deux-baies",
@@ -485,7 +511,8 @@
   "descriptif": "Club agréé par la FFT : 6 courts extérieurs et 2 couverts sur 4 surfaces (terre battue, GreenSet, béton poreux, enrobé). Tennis loisir, compétition et cours.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "amicale-des-proprietaires-de-cormoran-de-la-baie-de-morlaix",
@@ -494,7 +521,8 @@
   "descriptif": "Promotion de la participation des bateaux de série « Cormoran » aux régates, rassemblements et manifestations nautiques en Baie de Morlaix.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "as-caravelles",
@@ -503,7 +531,8 @@
   "descriptif": "Regroupe les propriétaires et amis passionnés de la Caravelle.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "carantec-nautisme-acn",
@@ -512,7 +541,8 @@
   "descriptif": "École de voile et de plongée, location et cours particuliers, au Kelenn. Activité saisonnière : consulter leur site pour le planning.",
   "site": "https://www.carantec-nautisme.com",
   "valide": false,
-  "maj": "2026-12-02"
+  "maj": "2026-12-02",
+  "type": "association"
  },
  {
   "id": "club-d-aviron",
@@ -534,7 +564,8 @@
     "p": ""
    }
   ],
-  "note": "Rendez-vous à 9h15 en hiver, 9h en été. Contact : avironcarantec@gmail.com"
+  "note": "Rendez-vous à 9h15 en hiver, 9h en été. Contact : avironcarantec@gmail.com",
+  "type": "association"
  },
  {
   "id": "club-nautique-de-carantec",
@@ -543,7 +574,8 @@
   "descriptif": "Organisation de régates tous niveaux, jusqu'au niveau international. Club de compétition.",
   "site": "https://www.clubnautiquecarantec.com",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "la-poterne-du-chateau-du-taureau",
@@ -552,7 +584,8 @@
   "descriptif": "Lien avec les anciens (banque d'images sur son site), événements terrestres et nautiques dans la baie, régates, participation aux manifestations maritimes locales.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "pecheurs-plaisanciers",
@@ -561,7 +594,8 @@
   "descriptif": "Affiliée à la FNPP, créée en 1986 : développement et protection de la pêche de loisir et de la plaisance, sécurité en mer des plaisanciers.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "amicale-laique",
@@ -570,7 +604,8 @@
   "descriptif": "Soutien aux activités éducatives de l'école publique et du collège : aide financière aux voyages scolaires, repas, loto, vide-grenier…",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "association-sportive-du-college-des-deux-baies",
@@ -579,7 +614,8 @@
   "descriptif": "Permet aux élèves de découvrir et pratiquer des activités physiques et sportives diverses (réservée aux élèves).",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "foyer-socio-educatif-du-college-des-deux-baies",
@@ -588,7 +624,8 @@
   "descriptif": "Actions pluriculturelles et collecte de fonds : jeux de société, matériel sportif, atelier théâtre, sorties cinéma, participation aux voyages scolaires.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "parents-d-eleves-du-college-des-deux-baies",
@@ -597,7 +634,8 @@
   "descriptif": "Regroupe les parents d'élèves pour participer à la vie de l'établissement et organiser des animations.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "apel-ecole-saint-joseph",
@@ -606,7 +644,8 @@
   "descriptif": "Association des parents d'élèves de l'école Saint-Joseph : ventes pour financer en partie les voyages scolaires.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "ogec-ecole-saint-joseph",
@@ -615,7 +654,8 @@
   "descriptif": "Personnalité juridique de l'école Saint-Joseph : fondation et entretien de l'école, gestion de tout ce qui se rapporte à l'éducation.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "les-amis-de-l-ecole-saint-joseph",
@@ -624,7 +664,8 @@
   "descriptif": "Soutien financier à l'école Saint-Joseph, notamment via un stand au marché de Noël.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "association-paroissiale",
@@ -633,7 +674,8 @@
   "descriptif": "Organisation des cérémonies religieuses à Carantec.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "foyer-pour-tous",
@@ -642,7 +684,8 @@
   "descriptif": "Réunit les retraités de Carantec dans la semaine : jeux (belote, dominos, triomino…), activités manuelles (patchwork, rotin), marche douce, chant, sorties à la journée.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "hoali-yoga",
@@ -688,7 +731,8 @@
     "l": "Salle de l'Île aux Dames",
     "p": "40 €"
    }
-  ]
+  ],
+  "type": "association"
  },
  {
   "id": "la-vie-en-rose-bzh",
@@ -697,7 +741,8 @@
   "descriptif": "Lutte contre le cancer et sport-santé.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "les-amis-de-kerlizou",
@@ -706,7 +751,8 @@
   "descriptif": "Vie associative et loisirs des résidents de l'EHPAD de Kerlizou ; actions pour améliorer leurs conditions de vie et leur confort.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "union-des-anciens-combattants",
@@ -715,7 +761,8 @@
   "descriptif": "Fondée en 1918, représente les anciens combattants français depuis la Première Guerre mondiale.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "solidarite-carantec",
@@ -724,7 +771,8 @@
   "descriptif": "Aide ponctuelle aux personnes et familles de la commune en difficulté ; braderies de printemps et d'automne avec le CCAS.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "airs-de-fete",
@@ -733,7 +781,8 @@
   "descriptif": "Animation de la commune en été et pendant les vacances : spectacles, concerts, huîtres et vin chaud de Noël, moules-frites, journée américaine…",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "cap-carantec",
@@ -742,7 +791,8 @@
   "descriptif": "Représente les commerçants, artisans, prestataires de services et professions libérales de Carantec auprès des administrations et organismes ; défend leurs intérêts communs.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "la-petite-place-derriere-l-eglise",
@@ -754,7 +804,8 @@
   "maj": "2026-11-13",
   "alias": [
    "petite place derriere l'eglise"
-  ]
+  ],
+  "type": "association"
  },
  {
   "id": "l-huitre-de-la-baie-de-morlaix",
@@ -763,7 +814,8 @@
   "descriptif": "Promotion et mise en valeur de l'ostréiculture ; organisation de la Fête de l'huître à Carantec.",
   "site": "https://www.huitre-baiedemorlaix.bzh",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "les-jardiniers-en-herbe",
@@ -772,7 +824,8 @@
   "descriptif": "Jardin intergénérationnel rue de Kerrot (mis à disposition par la mairie), cultivé en bio avec une gestion durable ; ouvert aux visiteurs et aux nouveaux membres.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "carantec-action-anti-vespa-velutina-caavv",
@@ -781,7 +834,8 @@
   "descriptif": "Lutte préventive contre le frelon asiatique depuis 2016 : piégeage des reines au printemps et destruction des nids primaires. Plus de 300 adhérents ; 1 500 à 2 000 reines piégées par an (5 000 en 2023).",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "type": "association"
  },
  {
   "id": "gaelle-naturo-yoga",
@@ -803,7 +857,8 @@
     "p": "16 € la séance"
    }
   ],
-  "note": "16 € la séance, sur inscription au 06 77 96 81 46 ou par réservation en ligne (places restantes affichées sur le site). Salle de l'Île aux Dames."
+  "note": "16 € la séance, sur inscription au 06 77 96 81 46 ou par réservation en ligne (places restantes affichées sur le site). Salle de l'Île aux Dames.",
+  "type": "initiative"
  },
  {
   "id": "pilates-nathalie-doner-atousports",
@@ -843,6 +898,7 @@
     "p": "15 € la séance"
    }
   ],
-  "note": "Tout niveau, 15 € la séance, sur inscription au 06 02 37 62 35. Pas de cours pendant les vacances scolaires (zone B)."
+  "note": "Tout niveau, 15 € la séance, sur inscription au 06 02 37 62 35. Pas de cours pendant les vacances scolaires (zone B).",
+  "type": "association"
  }
 ]
