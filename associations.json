@@ -657,11 +657,38 @@
   ],
   "liens": [
    {
-    "n": "The Yoga Bay",
+    "n": "Instagram The Yoga Bay",
+    "u": "https://www.instagram.com/theyogabay.mx/"
+   },
+   {
+    "n": "Site The Yoga Bay",
     "u": "https://theyogabay.fr"
    }
   ],
-  "note": "Cours réguliers : jours et horaires à confirmer avec l'association. Ateliers Ménop'Zen (06/12, 24/01, 14/03) dans l'agenda."
+  "note": "Ateliers Ménop'Zen : cycle de 3 ateliers sur la périménopause et la ménopause, par Aurélie Wilhelm, professeure de yoga à Carantec (The Yoga Bay). 40 € l'atelier, 110 € le cycle de 3 ; possible de venir à un seul atelier. Réservation obligatoire au moins 24 h avant : theyogabay@gmail.com ou message sur Instagram/Facebook.",
+  "horaires": [
+   {
+    "j": "Dim. 06/12",
+    "h": "10h15–12h15",
+    "t": "Atelier n° 1 : comprendre les changements et préserver sa force",
+    "l": "Salle de l'Île aux Dames",
+    "p": "40 €"
+   },
+   {
+    "j": "Dim. 24/01",
+    "h": "10h15–12h15",
+    "t": "Atelier n° 2 : nutrition, sommeil, apaisement du système nerveux",
+    "l": "Salle de l'Île aux Dames",
+    "p": "40 €"
+   },
+   {
+    "j": "Dim. 14/03",
+    "h": "10h15–12h15",
+    "t": "Atelier n° 3 : périnée et santé intime",
+    "l": "Salle de l'Île aux Dames",
+    "p": "40 €"
+   }
+  ]
  },
  {
   "id": "la-vie-en-rose-bzh",
