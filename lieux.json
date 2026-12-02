@@ -12,7 +12,7 @@
   ],
   "evenements": 2,
   "a_placer": false,
-  "usage": "salle"
+  "usage": "autre"
  },
  {
   "id": "carantec--base-nautique-du-kelenn",
@@ -43,7 +43,7 @@
   ],
   "evenements": 1,
   "a_placer": true,
-  "usage": "salle"
+  "usage": "autre"
  },
  {
   "id": "carantec--centre-bourg",
@@ -81,7 +81,7 @@
   ],
   "evenements": 18,
   "a_placer": false,
-  "usage": "salle"
+  "usage": "autre"
  },
  {
   "id": "carantec--espace-andre-jacq",
@@ -126,7 +126,7 @@
   ],
   "evenements": 1,
   "a_placer": false,
-  "usage": "salle"
+  "usage": "autre"
  },
  {
   "id": "carantec--jardin-du-verger",
@@ -158,7 +158,7 @@
   ],
   "evenements": 1,
   "a_placer": false,
-  "usage": "salle"
+  "usage": "autre"
  },
  {
   "id": "carantec--place-simone-veil",
