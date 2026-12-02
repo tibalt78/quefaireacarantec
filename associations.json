@@ -148,7 +148,31 @@
   "descriptif": "Jeu traditionnel breton sur allées en terre battue, boules plombées de 2 kg. Allées place de l'Étoile, ouvertes les lundis, mercredis et vendredis à partir de 14h.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-12-02",
+  "horaires": [
+   {
+    "j": "Lundi",
+    "h": "14h",
+    "t": "Boule plombée",
+    "l": "Place de l'Étoile",
+    "p": ""
+   },
+   {
+    "j": "Mercredi",
+    "h": "14h",
+    "t": "Boule plombée",
+    "l": "Place de l'Étoile",
+    "p": ""
+   },
+   {
+    "j": "Vendredi",
+    "h": "14h",
+    "t": "Boule plombée",
+    "l": "Place de l'Étoile",
+    "p": ""
+   }
+  ],
+  "note": "À partir de 14h. Contact : mousseteric9@gmail.com"
  },
  {
   "id": "association-sportive-du-golf",
@@ -176,11 +200,28 @@
   "site": null,
   "reseau": "Page Facebook « Carantec Tennis de Table »",
   "valide": false,
-  "maj": "2026-11-13",
+  "maj": "2026-12-02",
   "alias": [
    "carantec tennis de table",
    "carantec tt"
-  ]
+  ],
+  "horaires": [
+   {
+    "j": "Jeudi",
+    "h": "20h–22h",
+    "t": "Tennis de table, entraînement tous niveaux",
+    "l": "Salle du Menneyer",
+    "p": ""
+   },
+   {
+    "j": "Dimanche",
+    "h": "10h–12h",
+    "t": "Tennis de table, entraînement tous niveaux",
+    "l": "Salle du Menneyer",
+    "p": ""
+   }
+  ],
+  "note": "Compétition et loisir, tous niveaux, débutants bienvenus. Matchs à domicile annoncés sur la page Facebook du club. Contact : carantectt@gmail.com"
  },
  {
   "id": "es-carantec-henvic-football",
@@ -201,10 +242,125 @@
   "descriptif": "Cours de gym pour adultes par des professeurs diplômés : renforcement musculaire, step, pilates, stretching, yoga, gym douce, gym hommes. 16 cours par semaine salle Maurice-Guyomard ; pas de cours pendant les vacances scolaires.",
   "site": "https://www.carantec-gympourtous.fr/",
   "valide": false,
-  "maj": "2026-11-13",
+  "maj": "2026-12-02",
   "alias": [
    "gym pour tous"
-  ]
+  ],
+  "horaires": [
+   {
+    "j": "Lundi",
+    "h": "9h–9h45",
+    "t": "Step",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Lundi",
+    "h": "10h–11h",
+    "t": "Renforcement musculaire",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Lundi",
+    "h": "11h15–12h15",
+    "t": "Renforcement musculaire",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Lundi",
+    "h": "14h–15h",
+    "t": "Gym douce",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Mardi",
+    "h": "11h–12h",
+    "t": "Pilates",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Mardi",
+    "h": "17h30–18h30",
+    "t": "Stretching",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Mercredi",
+    "h": "17h–18h30",
+    "t": "Yoga",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Mercredi",
+    "h": "18h45–19h45",
+    "t": "Stretching",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Jeudi",
+    "h": "9h–10h",
+    "t": "Renforcement musculaire",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Jeudi",
+    "h": "10h15–11h15",
+    "t": "Gym hommes",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Jeudi",
+    "h": "17h–18h",
+    "t": "Pilates",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Vendredi",
+    "h": "10h30–11h30",
+    "t": "Stretching",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Vendredi",
+    "h": "11h30–12h30",
+    "t": "Stretching",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Vendredi",
+    "h": "16h45–17h45",
+    "t": "Pilates",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Vendredi",
+    "h": "18h–19h",
+    "t": "Pilates",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   },
+   {
+    "j": "Samedi",
+    "h": "10h15–11h15",
+    "t": "Yoga",
+    "l": "Salle Maurice-Guyomard",
+    "p": ""
+   }
+  ],
+  "note": "Programme 2026-2027 de l'association. Pas de cours pendant les vacances scolaires. Chaussures adaptées et tapis personnel. Tarifs (document de l'association) : cotisation annuelle 25 € ; gym 75 € le 1er cours, pilates 95 €, step 75 €, 45 € par cours supplémentaire ; yoga 1h 95 €, 1h30 145 €. Contact : carantecgympourtous2@gmail.com"
  },
  {
   "id": "la-p-tite-raquette-carantecoise",
@@ -231,7 +387,31 @@
   "descriptif": "Marche nordique le lundi à 18h30, le mardi et le vendredi à 10h. Gratuite et ouverte à tous. Lieu de rendez-vous défini par les organisateurs.",
   "site": null,
   "valide": false,
-  "maj": "2026-12-02"
+  "maj": "2026-12-02",
+  "horaires": [
+   {
+    "j": "Lundi",
+    "h": "18h30",
+    "t": "Marche nordique",
+    "l": "Lieu de rendez-vous défini par les organisateurs",
+    "p": ""
+   },
+   {
+    "j": "Mardi",
+    "h": "10h",
+    "t": "Marche nordique",
+    "l": "Lieu de rendez-vous défini par les organisateurs",
+    "p": ""
+   },
+   {
+    "j": "Vendredi",
+    "h": "10h",
+    "t": "Marche nordique",
+    "l": "Lieu de rendez-vous défini par les organisateurs",
+    "p": ""
+   }
+  ],
+  "note": "Gratuite et ouverte à tous. Contacts : Nicole Ségalen-Hamon (06 88 31 74 09) ou Marc Girard (06 72 90 20 34)."
  },
  {
   "id": "societe-de-chasse-la-conservatrice",
@@ -248,13 +428,54 @@
   "categorie": "Sport",
   "descriptif": "Un des fers de lance du handball finistérien : 220 adhérents, deux salariés, haut niveau, formation des jeunes, école d'arbitrage, hand loisir et Handfit. Matchs le week-end à Carantec (salle Maurice-Guyomard) ou à Taulé (salle Steredenn) : programme publié chaque semaine par le club.",
   "site": null,
-  "reseau": "Page Facebook « Taulé - Carantec Handball »",
+  "reseau": "Facebook « Taulé - Carantec Handball »",
   "valide": false,
   "maj": "2026-12-02",
   "alias": [
    "taule-carantec handball",
    "taule carantec handball",
    "tchb"
+  ],
+  "horaires": [
+   {
+    "j": "Mardi",
+    "h": "19h–20h",
+    "t": "Handfit (mixte)",
+    "l": "Henvic (salle précisée par le club)",
+    "p": ""
+   },
+   {
+    "j": "Mercredi",
+    "h": "15h15–16h",
+    "t": "Handball : 1ers pas (mixte)",
+    "l": "Salle précisée par le club",
+    "p": ""
+   },
+   {
+    "j": "Mercredi",
+    "h": "16h15–17h30",
+    "t": "Handball : débutants (mixte)",
+    "l": "Salle précisée par le club",
+    "p": ""
+   },
+   {
+    "j": "Jeudi",
+    "h": "20h–21h30",
+    "t": "Hand loisir (mixte)",
+    "l": "Taulé (salle précisée par le club)",
+    "p": ""
+   }
+  ],
+  "note": "Seuls les créneaux ouverts à tous sont listés (les entraînements d'équipes sont réservés aux licenciés). Salles et vacances : à confirmer par le club. Matchs et lieux du week-end publiés chaque mardi sur taule-carantec-handball.fr/organisation.",
+  "liens": [
+   {
+    "n": "Site du club",
+    "u": "https://taule-carantec-handball.fr"
+   },
+   {
+    "n": "Instagram",
+    "u": "https://www.instagram.com/taulecarantechandball"
+   }
   ]
  },
  {
@@ -300,10 +521,20 @@
   "descriptif": "Aviron de mer en Baie de Morlaix. Rendez-vous le dimanche à 9h15 en hiver et 9h en été à la base nautique du Kelenn.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13",
+  "maj": "2026-12-02",
   "alias": [
    "aviron"
-  ]
+  ],
+  "horaires": [
+   {
+    "j": "Dimanche",
+    "h": "9h15",
+    "t": "Aviron de mer",
+    "l": "Base nautique du Kelenn",
+    "p": ""
+   }
+  ],
+  "note": "Rendez-vous à 9h15 en hiver, 9h en été. Contact : avironcarantec@gmail.com"
  },
  {
   "id": "club-nautique-de-carantec",
@@ -420,10 +651,17 @@
   "descriptif": "Yoga dans toute sa diversité, méditation, pratiques de bien-être, de prévention santé et de développement personnel, pour tous les publics.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13",
+  "maj": "2026-12-02",
   "alias": [
    "yoga bay"
-  ]
+  ],
+  "liens": [
+   {
+    "n": "The Yoga Bay",
+    "u": "https://theyogabay.fr"
+   }
+  ],
+  "note": "Cours réguliers : jours et horaires à confirmer avec l'association. Ateliers Ménop'Zen (06/12, 24/01, 14/03) dans l'agenda."
  },
  {
   "id": "la-vie-en-rose-bzh",
@@ -517,5 +755,67 @@
   "site": null,
   "valide": false,
   "maj": "2026-11-13"
+ },
+ {
+  "id": "gaelle-naturo-yoga",
+  "nom": "Gaëlle Naturo Yoga",
+  "categorie": "Social, santé, bien-être",
+  "descriptif": "Hatha Flow : respirations, postures enchaînées par des mouvements doux mais profonds, relaxation. D'autres cours ont lieu dans les environs (Morlaix, Plougasnou, Taulé…) : planning et réservation sur son site.",
+  "site": "https://www.gaellenaturoyoga.com",
+  "valide": false,
+  "maj": "2026-12-02",
+  "alias": [
+   "gaelle naturo yoga"
+  ],
+  "horaires": [
+   {
+    "j": "Mardi",
+    "h": "12h30–13h30",
+    "t": "Hatha Flow",
+    "l": "Salle de l'Île aux Dames",
+    "p": "16 € la séance"
+   }
+  ],
+  "note": "16 € la séance, sur inscription au 06 77 96 81 46 ou par réservation en ligne (places restantes affichées sur le site). Salle de l'Île aux Dames."
+ },
+ {
+  "id": "pilates-nathalie-doner-atousports",
+  "nom": "Pilates avec Nathalie Doner (Atousports)",
+  "categorie": "Social, santé, bien-être",
+  "descriptif": "Cours de Pilates tout niveau à Carantec, donnés par Nathalie Doner (association Atousports).",
+  "site": null,
+  "valide": false,
+  "maj": "2026-12-02",
+  "alias": [
+   "nathalie doner",
+   "atousports"
+  ],
+  "liens": [
+   {
+    "n": "Instagram de Nathalie",
+    "u": "https://www.instagram.com/nathaliedoner"
+   },
+   {
+    "n": "Atousports",
+    "u": "https://www.instagram.com/atousports.landivisiau"
+   }
+  ],
+  "horaires": [
+   {
+    "j": "Lundi",
+    "h": "9h–10h",
+    "t": "Pilates",
+    "l": "Salle de l'Île aux Dames",
+    "p": "15 € la séance"
+   },
+   {
+    "j": "Jeudi",
+    "h": "20h30–21h30",
+    "t": "Pilates",
+    "l": "Salle de l'Île aux Dames",
+    "p": "15 € la séance"
+   }
+  ],
+  "note": "Tout niveau, 15 € la séance, sur inscription au 06 02 37 62 35. Pas de cours pendant les vacances scolaires (zone B)."
  }
 ]
