@@ -101,6 +101,13 @@ h2{font-size:24px;margin:4px 0 4px}
 .tag.don{background:#ffd23f;color:#1d2a6b}
 .tag.conf{background:#fdeee9;color:var(--coral)}
 .tag.here{background:var(--ink);color:#fff}
+.tag.asso{background:var(--cal,#e4f1ee);color:#1f685e;border:0;cursor:pointer;font-family:inherit}
+#sheetFond{position:fixed;inset:0;background:rgba(20,24,38,.45);z-index:60;display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 26px;max-width:640px;margin:0 auto;box-shadow:0 -8px 30px rgba(0,0,0,.2);display:none;max-height:75vh;overflow:auto}
+#sheet h3{font-family:Lora,serif;font-size:21px;margin:0 0 6px}#sheet .cat{color:var(--ink2);font-size:12.5px;margin-bottom:8px}
+#sheet p{margin:0 0 12px;font-size:14.5px;line-height:1.5}#sheet .act{display:flex;gap:8px;flex-wrap:wrap}
+#sheet .act a,#sheet .act button{font:600 13.5px Poppins;padding:9px 16px;border-radius:999px;border:0;text-decoration:none;cursor:pointer;background:var(--ink);color:#fff}
+#sheet .act .gris{background:#f0f3f5;color:var(--ink)}
 .tag.lien{background:var(--ink);color:#fff;text-decoration:none}
 .lienmini{font-size:12px;color:var(--sea);white-space:nowrap}
 .ev .x{font-size:13px;color:var(--ink2);margin-top:6px}
@@ -790,6 +797,26 @@ function eventsFor(d){
 }
 function filt(list){return list.filter(e=>(!cat||e.k===cat)&&(!onlyC||e.c==="Carantec"))}
 
+/* Pastilles « association » : cliquer ouvre un volet avec l'essentiel (données : associations.json) */
+let ASSOS=[];
+const normA=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function assosDe(e){
+  const tx=normA((e.t||"")+" "+(e.x||"")+" "+(e.l||""));
+  return ASSOS.filter(a=>a.pastille!==false&&a._k.some(k=>tx.includes(k))).slice(0,2);
+}
+function assoHTML(e){return assosDe(e).map(a=>`<button type="button" class="tag asso" data-asso="${a.id}">ℹ️ ${esc(a.nom.replace(/ \(.*\)/,""))}</button>`).join("")}
+function ouvrirAsso(id){
+  const a=ASSOS.find(x=>x.id===id); if(!a)return;
+  let d=a.descriptif||""; if(d.length>240) d=d.slice(0,237).replace(/\s+\S*$/,"")+"…";
+  $("#sheet").innerHTML=`<h3>${esc(a.nom)}</h3><div class="cat">${esc(a.categorie)}</div><p>${esc(d)}</p><div class="act">${a.site?`<a class="gris" href="${esc(a.site)}" target="_blank" rel="noopener">Site web</a>`:""}<a href="associations.html#${a.id}">Fiche complète →</a><button type="button" class="gris" id="sheetX">Fermer</button></div>`;
+  $("#sheet").style.display=$("#sheetFond").style.display="block";
+  $("#sheetX").onclick=fermerAsso;
+}
+function fermerAsso(){$("#sheet").style.display=$("#sheetFond").style.display="none"}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-asso]"); if(b){ev.preventDefault();ouvrirAsso(b.dataset.asso)}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")fermerAsso()});
+fetch("associations.json").then(r=>r.ok?r.json():[]).then(d=>{ASSOS=d.map(a=>({...a,_k:[a.nom.replace(/ \(.*\)/,""),...(a.alias||[])].map(normA)}));renderDay()}).catch(()=>{});
+
 function evHTML(e){
   const C=CATS[e.k];
   const time = e.h + (e.f?`<small>→ ${e.f}</small>`:"");
@@ -802,7 +829,7 @@ function evHTML(e){
       ${e.p?`<span class="tag price">${esc(e.p)}</span>`:""}
       ${e.don?'<span class="tag don">📞 Dons au 36 37</span>':""}
       ${e.conf?'<span class="tag conf">horaire à confirmer</span>':""}
-      ${lienHTML(e)}</div>
+      ${lienHTML(e)}${assoHTML(e)}</div>
     ${e.x?`<div class="x">${esc(e.x)}</div>`:""}
     ${e.annule&&typeof e.annule==="string"?`<div class="annule-motif">${esc(e.annule)}</div>`:""}
   </div></div>`;
@@ -940,5 +967,6 @@ buildCats(); buildStrip(); renderDay(); renderContinu(); renderWeek(); renderCal
 </script>
 <!-- Compteur de visites GoatCounter (sans cookies) : tableau de bord sur https://quefaireacarantec.goatcounter.com -->
 <script data-goatcounter="https://quefaireacarantec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div id="sheetFond" onclick="fermerAsso()"></div><div id="sheet" role="dialog" aria-modal="true"></div>
 </body>
 </html>

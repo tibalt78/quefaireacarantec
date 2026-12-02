@@ -6,7 +6,10 @@
   "descriptif": "Enseignement musical diversifié pour enfants et adultes, assuré par des professionnels : éveil musical, formation musicale, chant, piano, guitare, basse, violon, saxophone, clarinette, cuivres, batterie ; ateliers collectifs.",
   "site": "https://www.association-artistique-carantec.fr/",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "alias": [
+   "association artistique"
+  ]
  },
  {
   "id": "bridge-club",
@@ -15,7 +18,10 @@
   "descriptif": "Pratique, développement et enseignement du bridge ; tournois de régularité. Cours : initiation le lundi 9h30-11h30, deuxième année le mardi 10h-12h, perfectionnement le mercredi 10h-12h. 1 bis rue Pasteur.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "alias": [
+   "bridge"
+  ]
  },
  {
   "id": "carantec-culture",
@@ -33,7 +39,8 @@
   "descriptif": "Cinéma associatif : projections toute l'année pour tous publics, films Art et Essai et du patrimoine. Séances dédiées aux jeunes publics (écoles, centres aérés, vacanciers). Tarifs préférentiels pour les abonnés et adhérents.",
   "site": "https://www.cinema-etoile-carantec.fr/",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "pastille": false
  },
  {
   "id": "creations-et-peinture",
@@ -169,7 +176,11 @@
   "site": null,
   "reseau": "Page Facebook « Carantec Tennis de Table »",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "alias": [
+   "carantec tennis de table",
+   "carantec tt"
+  ]
  },
  {
   "id": "es-carantec-henvic-football",
@@ -178,7 +189,10 @@
   "descriptif": "École de foot de 6 à 17 ans (matchs et entraînements à Carantec et Henvic) ; seniors : 2 équipes et 1 équipe de vétérans. Matchs à domicile au stade Jean-Madec.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "alias": [
+   "entente carantec-henvic"
+  ]
  },
  {
   "id": "gymnastique-pour-tous",
@@ -187,7 +201,10 @@
   "descriptif": "Cours de gym pour adultes par des professeurs diplômés : renforcement musculaire, step, pilates, stretching, yoga, gym douce, gym hommes. 16 cours par semaine salle Maurice-Guyomard ; pas de cours pendant les vacances scolaires.",
   "site": "https://www.carantec-gympourtous.fr/",
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "alias": [
+   "gym pour tous"
+  ]
  },
  {
   "id": "la-p-tite-raquette-carantecoise",
@@ -233,7 +250,12 @@
   "site": null,
   "reseau": "Page Facebook « Taulé - Carantec Handball »",
   "valide": false,
-  "maj": "2026-12-02"
+  "maj": "2026-12-02",
+  "alias": [
+   "taule-carantec handball",
+   "taule carantec handball",
+   "tchb"
+  ]
  },
  {
   "id": "tennis-club-des-deux-baies",
@@ -278,7 +300,10 @@
   "descriptif": "Aviron de mer en Baie de Morlaix. Rendez-vous le dimanche à 9h15 en hiver et 9h en été à la base nautique du Kelenn.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "alias": [
+   "aviron"
+  ]
  },
  {
   "id": "club-nautique-de-carantec",
@@ -395,7 +420,10 @@
   "descriptif": "Yoga dans toute sa diversité, méditation, pratiques de bien-être, de prévention santé et de développement personnel, pour tous les publics.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "alias": [
+   "yoga bay"
+  ]
  },
  {
   "id": "la-vie-en-rose-bzh",
@@ -458,7 +486,10 @@
   "descriptif": "Événements culturels de tous types et pour tous, principalement place de la République, au Jardin du Verger et alentour.",
   "site": null,
   "valide": false,
-  "maj": "2026-11-13"
+  "maj": "2026-11-13",
+  "alias": [
+   "petite place derriere l'eglise"
+  ]
  },
  {
   "id": "l-huitre-de-la-baie-de-morlaix",
