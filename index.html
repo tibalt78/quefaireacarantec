@@ -180,6 +180,12 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
 .group.gcafe{background:transparent;color:#6b6b70;font-size:13px;letter-spacing:.06em;padding:6px 2px;margin-top:22px;border-bottom:1px solid #d8d0c4;border-radius:0}
 .group.gcafe:after{display:none}
 #cafes .r{border-left:4px solid #d8d0c4}
+.aff{flex:none;align-self:flex-start;width:64px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eee;cursor:zoom-in;line-height:0}
+.aff img{width:64px;height:auto;aspect-ratio:7/10;object-fit:cover;display:block}
+#lb{position:fixed;inset:0;z-index:99;background:rgba(10,20,30,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:calc(100vh - 70px);object-fit:contain;border-radius:6px;background:#fff}
+#lb .cr{color:#fff;font-size:12.5px;margin-top:8px;opacity:.85;text-align:center}
 </style>
 </head>
 <body>
@@ -322,13 +328,13 @@ const EV = [
  {d:"2026-12-01",h:"18h30",t:"La Virgule Verte : accueillir la biodiversité chez soi",c:"Morlaix",l:"La Virgule, rue de Paris",k:"nature",p:"Gratuit"},
  {d:"2026-12-01",h:"20h",t:"Causerie en breton",c:"Plouezoc'h",l:"Salle polyvalente",k:"culture",p:"Gratuit"},
  {d:"2026-12-02",h:"20h30",t:"Conférence « Trafic de biens culturels, Aglae fait parler la matière »",c:"Morlaix",l:"CCI, aérodrome",k:"culture",p:"Gratuit"},
- {d:"2026-12-05",h:"14h",f:"22h",t:"Téléthon : bal swing et concerts",c:"Carantec",l:"Salle du Kelenn",k:"telethon",don:1,p:"Prix libre",x:"14h–16h30 orchestres et élèves de musique du Patio et de l'Association artistique de Carantec · 16h30–18h30 intermèdes musicaux avec plusieurs artistes · 19h–20h initiation aux danses swing avec Swing en Scène · 20h–22h bal swing avec le big band et l'atelier jazz de l'Association artistique de Carantec · bénéfices reversés au Téléthon"},
+ {d:"2026-12-05",h:"14h",f:"22h",t:"Téléthon : bal swing et concerts",a:"affiche-telethon-swing",c:"Carantec",l:"Salle du Kelenn",k:"telethon",don:1,p:"Prix libre",x:"14h–16h30 orchestres et élèves de musique du Patio et de l'Association artistique de Carantec · 16h30–18h30 intermèdes musicaux avec plusieurs artistes · 19h–20h initiation aux danses swing avec Swing en Scène · 20h–22h bal swing avec le big band et l'atelier jazz de l'Association artistique de Carantec · bénéfices reversés au Téléthon"},
  {d:"2026-12-04",h:"14h",f:"18h",t:"Forum Sport Santé (1re édition) : à la découverte des associations sport santé du territoire",c:"Roscoff",l:"Gymnase, site de Perharidy",k:"sport",p:"Ouvert à tous",x:"Sans inscription, rendez-vous directement au gymnase · ouvert à toute personne qui souhaite pratiquer une activité physique régulière · dispositif LA PAsse de la Fondation ILDYS, financé par la Fondation Crédit Agricole du Finistère"},
  {d:"2026-12-04",h:"10h",f:"18h",t:"Grande vente d'hiver des Chiffonniers de la joie",c:"Morlaix",l:"74 route de Callac",k:"fete",x:"Non-stop · restauration sur place · 02 98 62 18 60"},
  {d:"2026-12-05",h:"10h",f:"18h",t:"Grande vente d'hiver des Chiffonniers de la joie",c:"Morlaix",l:"74 route de Callac",k:"fete",x:"Non-stop · restauration sur place · concerts : Old Skol à 14h, Anamnese à 16h · 02 98 62 18 60"},
- {d:"2026-12-06",h:"11h",f:"17h",t:"Vente de sapins de Noël bretons et arbre à souhaits",c:"Carantec",l:"Place de la République",k:"fete",x:"Association La Petite Place derrière l'église · vin chaud et autres gourmandises · arbre à souhaits pour déposer ses vœux"},
+ {d:"2026-12-06",h:"11h",f:"17h",t:"Vente de sapins de Noël bretons et arbre à souhaits",a:"affiche-sapins",c:"Carantec",l:"Place de la République",k:"fete",x:"Association La Petite Place derrière l'église · vin chaud et autres gourmandises · arbre à souhaits pour déposer ses vœux"},
  {d:"2026-12-05",h:"19h30",t:"Loto bingo de l'APE de l'école Anne Quéméré (Saint-Pol-de-Léon), animé par Rachel",c:"Plouénan",l:"Salle du Cristal",k:"fete",x:"Ouverture des portes à 17h30 · plus de 4 000 € de lots (pack Switch 2 Sports, smartphone, bons d'achat, barre de son, airfryer, télévision…) · petite restauration : gâteaux, frites et sandwichs"},
- {d:"2026-12-05",h:"15h",f:"19h",t:"Fête de Noël du Conseil municipal des jeunes",c:"Carantec",l:"Espace André-Jacq",k:"fete",x:"Conseil municipal des jeunes de Carantec · concours de pulls « moches », ateliers créatifs, jeux en bois, chocolat chaud et vin chaud · infos : servicejeunesse@ville-carantec.com"},
+ {d:"2026-12-05",h:"15h",f:"19h",t:"Fête de Noël du Conseil municipal des jeunes",a:"affiche-noel-cmj",c:"Carantec",l:"Espace André-Jacq",k:"fete",x:"Conseil municipal des jeunes de Carantec · concours de pulls « moches », ateliers créatifs, jeux en bois, chocolat chaud et vin chaud · infos : servicejeunesse@ville-carantec.com"},
  {d:"2026-12-05",h:"17h",t:"Assemblée générale des Jardiniers en herbe (jardin partagé de Carantec)",c:"Carantec",l:"Foyer pour tous",k:"nature",x:"Assemblée générale de l'association qui gère le jardin partagé de Carantec, ouverte à tous, Carantécois ou non"},
 {d:"2026-12-05",h:"14h",f:"19h",t:"Grand marché de Noël d'Arts Ty Lanmeur",c:"Lanmeur",l:"Salle Steredenn",k:"fete",p:"Entrée gratuite",x:"45 artisans, Père Noël"},
  {d:"2026-12-05",h:"20h",t:"Récital de Florent Albrecht « Schubert et la fête ! »",c:"Saint-Jean-du-Doigt",l:"Manoir de Pont-ar-Gler",k:"musique",p:"18 € · réduit 15 € · gratuit -15 ans",x:"Réservation sur HelloAsso · 06 14 38 63 38"},
@@ -359,7 +365,7 @@ const EV = [
  {d:"2026-12-19",h:"14h",f:"20h",t:"Marché de Noël « Plougasnou s'anime à Noël »",c:"Plougasnou",k:"fete",p:"Entrée gratuite",x:"Diverses animations dès 15h : grande parade féerique (thème Terre et Mer, 40 animaux-personnages), crèche vivante, ateliers enfants · restauration, tombola · plougasnou-sanimeanoel.jimdo.com · à 15h à l'église : les petits élèves de l'Accordéon Chromatique",u:"https://plougasnou-sanimeanoel.jimdo.com",un:"Site du marché"},
  {d:"2026-12-20",h:"10h",f:"20h",t:"Marché de Noël « Plougasnou s'anime à Noël »",c:"Plougasnou",k:"fete",p:"Entrée gratuite",x:"Diverses animations dès 15h : grande parade féerique (thème Terre et Mer, 40 animaux-personnages), crèche vivante, ateliers enfants · restauration, tombola · plougasnou-sanimeanoel.jimdo.com · à 15h à l'église : Chorale Musika",u:"https://plougasnou-sanimeanoel.jimdo.com",un:"Site du marché"},
  {d:"2026-12-02",h:"18h",f:"20h30",t:"Atelier shiatsu (PED)",c:"Plougasnou",l:"Salle omnisports",k:"sport",p:"Prix libre",x:"Sur inscription · 06 38 02 02 70"},
- {d:"2026-12-11",h:"16h30",f:"18h30",t:"Village solidaire de Noël",c:"Carantec",l:"École des Cormorans",k:"fete",p:"Entrée gratuite",x:"Amicale Laïque, au profit de l'amicale de l'école des Cormorans et du collège des Deux Baies · collecte de jouets pour une association caritative, stand maquillage, vin chaud, chocolat et gourmandises, lecture de contes de Noël, ateliers créatifs et vente de décos de Noël, rencontre avec le Père Noël · avec la participation du jardin partagé"},
+ {d:"2026-12-11",h:"16h30",f:"18h30",t:"Village solidaire de Noël",a:"affiche-village-solidaire",c:"Carantec",l:"École des Cormorans",k:"fete",p:"Entrée gratuite",x:"Amicale Laïque, au profit de l'amicale de l'école des Cormorans et du collège des Deux Baies · collecte de jouets pour une association caritative, stand maquillage, vin chaud, chocolat et gourmandises, lecture de contes de Noël, ateliers créatifs et vente de décos de Noël, rencontre avec le Père Noël · avec la participation du jardin partagé"},
  {d:"2026-12-13",h:"9h30",t:"Marché de Noël au profit de Grain de Sel",c:"Carantec",l:"Salle du Kelenn",k:"fete",p:"Entrée 1 €",x:"Au profit de l'association Grain de Sel (enfants malades de Bretagne) · animation Coup de Tabac · tombola avec une TV 139 cm à gagner · buvette et petite restauration sur place"},
  {d:"2026-12-13",h:"15h30",t:"Concert de Noël : chorale Les Voix de la baie et quintette À tous vents",c:"Locquénolé",l:"Église Saint-Guénolé",k:"musique",p:"Entrée libre",x:"Chorale Les Voix de la baie de l'association Plouj'animation et quintette À tous vents"},
  {d:"2026-12-13",h:"16h45",t:"Opéra-ballet au cinéma : Le Lac des cygnes",c:"Saint-Pol-de-Léon",l:"Cinéma Majestic",k:"cine",p:"15 €"},
@@ -832,7 +838,7 @@ fetch("lieux.json").then(r=>r.ok?r.json():[]).then(d=>{LIEUX=d}).catch(()=>{});
 function evHTML(e){
   const C=CATS[e.k];
   const time = e.h + (e.f?`<small>→ ${e.f}</small>`:"");
-  return `<div class="ev${e.annule?" annule":e.complet?" complet":""}"><div class="t">${time}</div><div class="b">
+  return `<div class="ev${e.annule?" annule":e.complet?" complet":""}"><div class="t">${time}</div>${e.a?`<button class="aff" type="button" data-a="${e.a}" data-n="${esc(e.t)}" aria-label="Agrandir l'affiche : ${esc(e.t)}"><img src="img/affiches/${e.a}-t.webp" width="64" height="91" loading="lazy" decoding="async" alt="Affiche : ${esc(e.t)}"></button>`:""}<div class="b">
     ${e.annule?'<div class="bandeau-annule">⛔ Annulé</div>':e.complet?'<div class="bandeau-complet">🎟️ Complet</div>':""}
     <div class="ti">${esc(e.t)}</div>
     <div class="pl">📍 ${esc(e.c)}${e.l?" · "+esc(e.l):""}</div>
@@ -976,6 +982,20 @@ document.querySelectorAll("button.tab").forEach(t=>t.onclick=()=>{
 $("#onlyC").onchange=e=>{onlyC=e.target.checked;try{localStorage.setItem("qfc",JSON.stringify({onlyC}))}catch(_){}renderDay();};
 
 buildCats(); buildStrip(); renderDay(); renderContinu(); renderWeek(); renderCallot();
+
+/* Affiches : la grande image n'est chargée qu'au clic */
+(function(){
+  const lb=document.createElement("div");lb.id="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Affiche");
+  lb.innerHTML='<img alt=""><div class="cr"></div>';document.body.appendChild(lb);
+  const close=()=>{lb.classList.remove("on");lb.querySelector("img").removeAttribute("src")};
+  document.addEventListener("click",ev=>{
+    const b=ev.target.closest&&ev.target.closest(".aff");
+    if(b){const i=lb.querySelector("img");i.src=`img/affiches/${b.dataset.a}.webp`;i.alt="Affiche : "+b.dataset.n;
+      lb.querySelector(".cr").textContent="Affiche : "+b.dataset.n+" — © organisateur · toucher pour fermer";lb.classList.add("on");return}
+    if(lb.classList.contains("on"))close();
+  });
+  document.addEventListener("keydown",ev=>{if(ev.key==="Escape")close()});
+})();
 </script>
 <!-- Compteur de visites GoatCounter (sans cookies) : tableau de bord sur https://quefaireacarantec.goatcounter.com -->
 <script data-goatcounter="https://quefaireacarantec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
