@@ -442,7 +442,7 @@ const PLACES = [
  {cat:"resto",e:"🏖️",nom:"Le Petit Relais",ty:"Restaurant-bar de plage",adr:"4 plage du Kélenn",ll:[48.66933,-3.91051],ferme:"Fermé pour l'instant · réouverture pour les fêtes de Noël (dates à venir)",u:"https://le-petit-relais.com",un:"Site du restaurant"},
  {cat:"resto",e:"🏖️",nom:"Les Retrouvailles (Chez Gaby)",ty:"Restaurant-bar de plage",adr:"2 plage du Kélenn",ll:[48.66942,-3.91067],ferme:"Fermé pour l'instant"},
  {cat:"resto",e:"🏖️",nom:"Paradiso Plage (chez les filles)",ty:"Restaurant-bar de plage",adr:"6 plage du Kélenn",ll:[48.66927,-3.91019],ferme:"Fermé · réouverture le 6 février 2027"},
- {cat:"resto",e:"🥞",nom:"Crêperie Ty Crêp'itante",ty:"Crêperie",adr:"5 place de la Libération",ll:[48.66849,-3.91406],ferme:"Fermée pour l'instant"},
+ {cat:"resto",e:"🥞",nom:"Crêperie Ty Crêp'itante",ty:"Crêperie",adr:"5 place de la Libération",ll:[48.66849,-3.91406],midi:"12h-14h · dim. 11h30-14h",soir:"18h30-20h30",jours:"00 11 11 11 11 11 10",spec:{"2026-12-24":"10","2026-12-25":"00","2026-12-31":"10","2027-01-01":"00"}},
  // Sur le pouce, traiteur, apéro à la maison
  {cat:"pouce",e:"🧁",nom:"Stéphane Giraud",ty:"Pâtisserie · salon de thé",adr:"7 rue Pasteur",ll:[48.66806,-3.91497],tous:"7h-19h30",u:"https://stephanegiraud.bzh/",un:"Site de la boutique"},
  {cat:"pouce",e:"🥐",nom:"Boulangerie Pouliquen",ty:"Boulangerie · salon de thé",adr:"8 place de la Libération",ll:[48.66890,-3.91492],tous:"6h30-19h"},
@@ -508,6 +508,7 @@ function horairesDu(p,s){
     let code=p.jours.split(" ")[(D.getDay()+6)%7];
     let extra="";
     if(p.exc2 && s===p.exc2.d){code=p.exc2.jours;extra=" · "+p.exc2.txt;}
+    if(p.spec && p.spec[s]){code=p.spec[s];extra=" · horaires de fête";}
     const midi=code[0]==="1", soir=code[1]==="1";
     if(!midi&&!soir) return {ouvert:false,txt:"Fermé ce jour"};
     const parts=[]; if(midi)parts.push("midi"+(p.midi?" ("+p.midi+")":"")); if(soir)parts.push("soir"+(p.soir?" ("+p.soir+")":""));
