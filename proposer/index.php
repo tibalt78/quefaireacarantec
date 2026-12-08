@@ -59,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$erreurs) {
       $dest = $cfg['destinataire'] ?? '';
+      if (is_array($dest)) { $dest = implode(', ', array_filter(array_map('trim', $dest))); }
       $exp  = $cfg['expediteur'] ?? '';
       if ($dest === '' || $exp === '') {
         $erreurs[] = "Le formulaire n'est pas encore configuré. Merci de réessayer plus tard.";

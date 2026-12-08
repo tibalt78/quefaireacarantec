@@ -1,8 +1,8 @@
 <?php
 // Copier ce fichier en config.php (sur l'hébergement, JAMAIS dans GitHub) et le remplir.
 return [
-  // Boîte qui reçoit les propositions (adresse neutre, sans lien avec le site)
-  'destinataire' => 'adresse-neutre@exemple.fr',
+  // Boîtes qui reçoivent les propositions (une ou plusieurs adresses)
+  'destinataire' => ['adresse-1@exemple.fr', 'adresse-2@exemple.fr'],
   // Expéditeur technique : doit être une adresse du domaine hébergé chez OVH
   'expediteur'   => 'formulaire@exemple.fr',
   // Titre affiché sur la page (neutre)
