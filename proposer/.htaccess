@@ -1,0 +1,4 @@
+<FilesMatch "^(config(\.sample)?\.php|.*\.log|.*\.json)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
