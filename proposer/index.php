@@ -11,7 +11,7 @@ $h = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 
 $erreurs = [];
 $envoye = false;
-$v = ['titre'=>'','date'=>'','heure'=>'','lieu'=>'','orga'=>'','tarif'=>'','descr'=>'','nom'=>'','email'=>'','tel'=>''];
+$v = ['titre'=>'','date'=>'','heure'=>'','fin'=>'','lieu'=>'','orga'=>'','tarif'=>'','descr'=>'','nom'=>'','email'=>'','tel'=>''];
 
 function nettoyer(string $s, int $max): string {
   $s = trim(str_replace("\0", '', $s));
@@ -39,10 +39,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } else {
     if ($v['titre'] === '') $erreurs[] = "Indiquez le nom de l'événement.";
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $v['date']) || !checkdate((int)substr($v['date'],5,2), (int)substr($v['date'],8,2), (int)substr($v['date'],0,4))) $erreurs[] = "Indiquez une date valide.";
+    foreach (['heure','fin'] as $k) { if ($v[$k] !== '' && !preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $v[$k])) { $erreurs[] = "Indiquez une heure valide."; break; } }
     if ($v['lieu'] === '') $erreurs[] = "Indiquez le lieu.";
     if ($v['orga'] === '') $erreurs[] = "Indiquez l'organisateur (association, commerce…).";
     if (!filter_var($v['email'], FILTER_VALIDATE_EMAIL)) $erreurs[] = "Indiquez une adresse e-mail valide, pour pouvoir vous répondre.";
-    if (empty($_POST['accord'])) $erreurs[] = "Cochez la case d'accord pour l'utilisation de vos coordonnées.";
+    if (empty($_POST['accord'])) $erreurs[] = "Cochez la case d'accord (diffusion de l'événement et utilisation de vos coordonnées).";
 
     // Affiche facultative (image ou PDF, 5 Mo max)
     $piece = null;
@@ -67,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $date = DateTime::createFromFormat('Y-m-d', $v['date']);
         $lignes = [
           "Événement : {$v['titre']}",
-          "Date : " . $date->format('d/m/Y') . ($v['heure'] !== '' ? " à {$v['heure']}" : ''),
+          "Date : " . $date->format('d/m/Y') . ($v['heure'] !== '' ? " à {$v['heure']}" : '') . ($v['fin'] !== '' ? " (fin : {$v['fin']})" : ''),
           "Lieu : {$v['lieu']}",
           "Organisateur : {$v['orga']}",
           "Tarif (indiqué par l'organisateur) : " . ($v['tarif'] !== '' ? $v['tarif'] : 'non précisé'),
@@ -122,6 +123,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 input,textarea{width:100%;padding:11px 12px;border:1px solid #bbb;border-radius:8px;font:inherit;background:#fff}
 textarea{min-height:110px;resize:vertical}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trois{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px}
 .case{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:18px}
 .case input{width:auto;margin-top:5px}
 button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:8px;background:#2f6f8f;color:#fff;font:600 16px system-ui;cursor:pointer}
@@ -145,9 +147,10 @@ button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:8px;backgr
     <label for="titre">Nom de l'événement *</label>
     <input id="titre" name="titre" required maxlength="200" value="<?= $h($v['titre']) ?>">
 
-    <div class="deux">
+    <div class="trois">
       <div><label for="date">Date *</label><input id="date" type="date" name="date" required value="<?= $h($v['date']) ?>"></div>
-      <div><label for="heure">Heure <span class="aide">(facultatif)</span></label><input id="heure" type="time" name="heure" value="<?= $h($v['heure']) ?>"></div>
+      <div><label for="heure">Début <span class="aide">(facultatif)</span></label><input id="heure" type="time" name="heure" value="<?= $h($v['heure']) ?>"></div>
+      <div><label for="fin">Fin <span class="aide">(facultatif)</span></label><input id="fin" type="time" name="fin" value="<?= $h($v['fin']) ?>"></div>
     </div>
 
     <label for="lieu">Lieu *</label>
@@ -173,7 +176,7 @@ button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:8px;backgr
       <div><label for="tel">Téléphone <span class="aide">(facultatif)</span></label><input id="tel" type="tel" name="tel" maxlength="30" value="<?= $h($v['tel']) ?>"></div>
     </div>
 
-    <label class="case"><input type="checkbox" name="accord" value="1" required> <span>J'accepte que mes coordonnées servent uniquement à traiter cette proposition et à me répondre.</span></label>
+    <label class="case"><input type="checkbox" name="accord" value="1" required> <span>J'accepte que les informations de mon événement (hors données personnelles) soient diffusées : site, réseaux sociaux et autres supports d'information. Mes coordonnées ne servent qu'à traiter cette proposition et à me répondre ; elles ne sont pas diffusées.</span></label>
 
     <button type="submit">Envoyer ma proposition</button>
   </form>
