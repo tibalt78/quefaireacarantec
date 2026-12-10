@@ -5,7 +5,7 @@ et c'est le navigateur du visiteur qui masque les jours passés, met en avant au
 le statut en direct (route praticable / submergée, prochain passage, compte à rebours).
 => À relancer seulement quand CALLOT_RAW change (horaires de l'année suivante, correction).
 
-Source des horaires : Office de tourisme Baie de Morlaix (calendrier annuel en PDF, d'après le Shom).
+Source des horaires : Mairie de Carantec (calendrier annuel en PDF, d'après le Shom).
 
 Usage (depuis la racine du dépôt) : python3 outils/callot_page.py
 """
@@ -15,7 +15,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOIS = ["", "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
         "novembre", "décembre"]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
-SOURCE = ("Office de tourisme Baie de Morlaix", "https://www.baiedemorlaix.bzh")
+SOURCE = ("Mairie de Carantec", "")
 PHOTOS = [("route_promeneurs", "Promeneurs sur la route de Callot"), ("chapelle_couchant", "La chapelle de Callot au couchant"),
           ("route_soleil", "La route de Callot au soleil"), ("chapelle_ciel", "La chapelle Notre-Dame de Callot"),
           ("cabine_callot", "Cabine de plage face à Callot"), ("route_couple", "Balade sur la route de Callot")]
@@ -138,7 +138,7 @@ footer{{margin-top:30px;color:#7c7c8e;font-size:12.5px}}
 <div class="statut" id="statut" aria-live="polite"><b>Horaires de passage {an}</b><span>Activez JavaScript pour voir le statut en direct.</span></div>
 <p>L'île Callot, à Carantec, est reliée au continent par une route submersible, praticable seulement à marée basse.
 Voici les créneaux de passage <b>jour par jour</b> (en bleu nuit : créneaux de nuit).</p>
-<p class="source">Source : calendrier des horaires de passage de l'<a href="{src_url}" target="_blank" rel="noopener">{src_nom}</a>,
+<p class="source">Source : calendrier des horaires de passage de la {src_nom},
 établi d'après les données du Shom. Coefficients de marée : Météo Consult (marine.meteoconsult.fr).</p>
 <div class="alerte">⚠️ <b>La mer remonte vite.</b> Soyez sur la route au plus tard 30 minutes avant la fin du créneau, ne vous engagez jamais
 si l'eau arrive sur la route et suivez les panneaux sur place. Horaires indicatifs : le vent, la houle et la pression peuvent les modifier.</div>
