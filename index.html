@@ -88,6 +88,8 @@ h2{font-size:24px;margin:4px 0 4px}
 .bandeau-complet{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:6px}
 .ev.complet{border-color:#ecd38a;background:#fffbef}
 .bandeau-annule{display:inline-block;background:var(--coral);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+.ev.une{border:2px solid var(--coral);background:#fff8f3;box-shadow:0 2px 12px rgba(200,40,122,.12)}
+.bandeau-une{display:inline-block;background:var(--coral);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:6px}
 .annule-motif{font-size:13px;color:var(--coral);font-weight:600;margin-top:6px}
 .ev .t{flex:0 0 56px;font-weight:700;font-size:15px;color:var(--ink)}
 .ev .t small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
@@ -430,7 +432,7 @@ const EV = [
   {d:"2026-12-17",h:"20h30",t:"Un bon petit soldat (VF)",c:"Carantec",l:"Cinéma L'Étoile",k:"cine",p:"7,50 € · réduit 5 €"},
   {d:"2026-12-18",h:"19h",f:"19h50",t:"Spectacle « Un dragon sous la neige » (conte musical dessiné, dès 6 ans)",c:"Plourin-lès-Morlaix",l:"Salle des fêtes du Cheval-Blanc",k:"enfants",p:"Gratuit",x:"Sur réservation"},
   {d:"2026-12-18",h:"19h30",t:"Pol & Léon : concert de la chorale Si on chantait et du groupe vocal de l'école de musique",c:"Saint-Pol-de-Léon",l:"Chapelle du Kreisker",k:"musique",p:"Gratuit",x:"Association des commerçants Pol & Léon"},
-  {d:"2026-12-18",h:"18h",t:"Ouverture de la boutique et vernissage de l'Atelier Basset",a:"affiche-atelier-basset",c:"Carantec",l:"Atelier Basset, 3 rue du Maréchal Foch",k:"culture",x:"Atelier Basset (Bertrand Basset) · bertrandbasset.com/atelier",u:"https://bertrandbasset.com/atelier",un:"Site de l'Atelier"},
+  {d:"2026-12-18",h:"18h",t:"Ouverture de la boutique et vernissage de l'Atelier Basset",une:"Ouverture",a:"affiche-atelier-basset",c:"Carantec",l:"Atelier Basset, 3 rue du Maréchal Foch",k:"culture",x:"Atelier Basset (Bertrand Basset) · bertrandbasset.com/atelier",u:"https://bertrandbasset.com/atelier",un:"Site de l'Atelier"},
   {d:"2026-12-18",h:"20h30",t:"Opéra au cinéma : Carmen (The Royal Opera)",c:"Carantec",l:"Cinéma L'Étoile",k:"cine",p:"15 € · réduit 12 €"},
   {d:"2026-12-19",h:"10h30",f:"11h15",t:"Lectures aux tout-petits : Noël (0–3 ans)",c:"Plouénan",l:"Médiathèque L'Espace",k:"enfants",p:"Gratuit",x:"Sur inscription"},
   {d:"2026-12-19",complet:1,h:"10h30",f:"12h",t:"Atelier créatif linogravure et marque-pages (dès 6 ans)",c:"Plouénan",l:"Médiathèque L'Espace",k:"enfants",p:"Gratuit",x:"Complet (Le Télégramme)"},
@@ -978,8 +980,8 @@ fetch("lieux.json").then(r=>r.ok?r.json():[]).then(d=>{LIEUX=d}).catch(()=>{});
 function evHTML(e){
   const C=CATS[e.k];
   const time = e.h + (e.f?`<small>→ ${e.f}</small>`:"");
-  return `<div class="ev${e.annule?" annule":e.complet?" complet":""}"><div class="t">${time}</div>${e.a?`<button class="aff" type="button" data-a="${e.a}" data-n="${esc(e.t)}" aria-label="Agrandir l'affiche : ${esc(e.t)}"><img src="img/affiches/${e.a}-t.webp" width="64" height="91" loading="lazy" decoding="async" alt="Affiche : ${esc(e.t)}"></button>`:""}<div class="b">
-    ${e.annule?'<div class="bandeau-annule">⛔ Annulé</div>':e.complet?'<div class="bandeau-complet">🎟️ Complet</div>':""}
+  return `<div class="ev${e.annule?" annule":e.complet?" complet":e.une?" une":""}"><div class="t">${time}</div>${e.a?`<button class="aff" type="button" data-a="${e.a}" data-n="${esc(e.t)}" aria-label="Agrandir l'affiche : ${esc(e.t)}"><img src="img/affiches/${e.a}-t.webp" width="64" height="91" loading="lazy" decoding="async" alt="Affiche : ${esc(e.t)}"></button>`:""}<div class="b">
+    ${e.annule?'<div class="bandeau-annule">⛔ Annulé</div>':e.complet?'<div class="bandeau-complet">🎟️ Complet</div>':e.une?`<div class="bandeau-une">✨ ${esc(e.une)}</div>`:""}
     <div class="ti">${esc(e.t)}</div>
     <div class="pl">📍 ${esc(e.c)}${e.l?" · "+esc(e.l):""}</div>
     <div class="meta"><span class="tag cat" style="background:${C.c}">${C.e} ${C.l}</span>
