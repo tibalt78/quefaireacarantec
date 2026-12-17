@@ -204,6 +204,7 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
   <button class="tab on" data-tab="jour">📅 Jour par jour</button>
   <button class="tab go tresto" data-go="restosTitle">🍽️ Restos</button>
   <button class="tab go tbar" data-go="barsTitle">🍺 Bars</button>
+  <button class="tab go" data-go="huitresTitle">🦪 Huîtres</button>
   <button class="tab" data-tab="continu">🎨 En ce moment</button>
   <button class="tab" data-tab="callot">🌊 Île Callot</button>
   <a class="tab tcarte" href="carte.html">🗺️ Carte du jour</a>
@@ -226,6 +227,9 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
   <div class="restos" id="restos"></div>
   <div class="group gpouce">🥐 Sur le pouce / traiteur / pour se faire plaisir</div>
   <div class="restos" id="pouce"></div>
+  <div class="group gpouce" id="huitresTitle">🦪 Huîtres et viviers de Carantec</div>
+  <p class="sub" style="margin:-4px 0 10px">Vente directe chez les producteurs, pointe de Pen Al Lann et Le Varquez. Pensez à appeler avant de venir pour connaître les horaires.</p>
+  <div class="restos" id="huitres"></div>
   <div class="group gbar" id="barsTitle">🍺 Où boire un verre à Carantec ?</div>
   <p class="sub" style="margin:-4px 0 10px">⚠️ Les horaires peuvent changer en fonction de l'affluence.</p>
   <div class="restos" id="bars"></div>
@@ -676,6 +680,17 @@ const BIERES = [
  {"n": "Osmê", "l": "Microbrasserie · kéfirs · 22 rue Pasteur", "o": ["", "", "", "9h30–12h30", "9h30–12h30 / 15h30–18h", "", ""], "u": "https://brasserieosme.fr", "un": "Site de la brasserie"}
 ];
 
+// Huîtres et viviers de Carantec (aucun horaire publié tant qu'il n'est pas confirmé par l'établissement ; relevé 2026-11-24, vérifié 2026-12-17)
+const HUITRES = [
+ {"n": "Ets Alain Madec · Prat-ar-Coum", "l": "La Maison de l'Huître · chemin des Huîtres, Pen Al Lann · 02 98 78 30 68", "u": "https://huitres.bzh", "un": "Site · 🛒 commande en ligne"},
+ {"n": "Ets Berder · Huîtres de Pen Al Lann", "l": "1 chemin des Huîtres, Pen Al Lann · 02 98 67 01 95", "u": "https://huitres-pen-al-lann.fr", "un": "Site"},
+ {"n": "Ets Alain Morvan · Huîtres de Carantec", "l": "46 route du Varquez · 02 98 67 01 81"},
+ {"n": "Ets Ven · Huîtres de l'Île Blanche", "l": "44 chemin du Varquez · 07 69 01 12 87"},
+ {"n": "Ker Ostrea", "l": "7 chemin du Varquez · 02 98 67 93 07"},
+ {"n": "L'Aigrette · Huîtres de Carantec", "l": "Chemin du Varquez · 06 74 73 01 66"},
+ {"n": "Les Viviers de Carantec", "l": "Huîtres et plateaux de fruits de mer · 38 chemin du Varquez · 02 98 19 03 18", "u": "https://lesviviersdecarantec.fr", "un": "Site · 🛒 commande en ligne"}
+];
+
 // Île Callot
 const CALLOT_RAW = `2026-11-01 02h25-05h53,14h59-18h38 56,51
 2026-11-02 03h59-06h41,16h33-19h48 47
@@ -1074,6 +1089,7 @@ function renderDay(){
   $("#bieres").innerHTML = BIERES.map(barHTML).join("");
   $("#apero").innerHTML = APERO.map(barHTML).join("");
   $("#cafes").innerHTML = CAFES.map(barHTML).join("");
+  $("#huitres").innerHTML = HUITRES.map(barHTML).join("");
   $("#pouce").innerHTML = POUCE.map(r=>{
     if(!r.o) return `<div class="r"><b>${rNom(r)}</b><span>${esc(r.l)}</span>${rLien(r)}</div>`;
     const h=r.o[idx]; const open=!!h;
