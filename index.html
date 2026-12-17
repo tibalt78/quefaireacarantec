@@ -121,6 +121,8 @@ h2{font-size:24px;margin:4px 0 4px}
 .r span{color:var(--mute);font-size:12.5px}
 .r b a{color:inherit;text-decoration:none}
 .r a.rl{display:inline-block;margin-top:5px;font-size:12px;font-weight:600;color:var(--green);text-decoration:none}
+.r a.cmd{display:inline-block;margin:6px 6px 0 0;font-size:12.5px;font-weight:700;color:#fff;background:var(--green);padding:5px 11px;border-radius:999px;text-decoration:none}
+#huitres .r.hcmd{border:2px solid var(--green)}
 .r .o{margin-top:5px;display:flex;gap:5px}
 .r .o i{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:#e7f3ec;color:var(--green)}
 .r .o i.off{background:#f3f3f3;color:#aaa;text-decoration:line-through}
@@ -682,13 +684,13 @@ const BIERES = [
 
 // Huîtres et viviers de Carantec (aucun horaire publié tant qu'il n'est pas confirmé par l'établissement ; relevé 2026-11-24, vérifié 2026-12-17)
 const HUITRES = [
- {"n": "Ets Alain Madec · Prat-ar-Coum", "l": "La Maison de l'Huître · chemin des Huîtres, Pen Al Lann · 02 98 78 30 68", "u": "https://huitres.bzh", "un": "Site · 🛒 commande en ligne"},
+ {"n": "Ets Alain Madec · Prat-ar-Coum", "l": "La Maison de l'Huître · chemin des Huîtres, Pen Al Lann · 02 98 78 30 68", "u": "https://huitres.bzh", "un": "Site", "cmd": "https://huitres.bzh"},
  {"n": "Ets Berder · Huîtres de Pen Al Lann", "l": "1 chemin des Huîtres, Pen Al Lann · 02 98 67 01 95", "u": "https://huitres-pen-al-lann.fr", "un": "Site"},
  {"n": "Ets Alain Morvan · Huîtres de Carantec", "l": "46 route du Varquez · 02 98 67 01 81"},
  {"n": "Ets Ven · Huîtres de l'Île Blanche", "l": "44 chemin du Varquez · 07 69 01 12 87"},
  {"n": "Ker Ostrea", "l": "7 chemin du Varquez · 02 98 67 93 07"},
  {"n": "L'Aigrette · Huîtres de Carantec", "l": "Chemin du Varquez · 06 74 73 01 66"},
- {"n": "Les Viviers de Carantec", "l": "Huîtres et plateaux de fruits de mer · 38 chemin du Varquez · 02 98 19 03 18", "u": "https://lesviviersdecarantec.fr", "un": "Site · 🛒 commande en ligne"}
+ {"n": "Les Viviers de Carantec", "l": "Huîtres et plateaux de fruits de mer · 38 chemin du Varquez · 02 98 19 03 18", "u": "https://lesviviersdecarantec.fr", "un": "Site", "cmd": "https://www.lesviviersdecarantec.fr/eboutique-xsl-359.html"}
 ];
 
 // Île Callot
@@ -1089,7 +1091,7 @@ function renderDay(){
   $("#bieres").innerHTML = BIERES.map(barHTML).join("");
   $("#apero").innerHTML = APERO.map(barHTML).join("");
   $("#cafes").innerHTML = CAFES.map(barHTML).join("");
-  $("#huitres").innerHTML = HUITRES.map(barHTML).join("");
+  $("#huitres").innerHTML = HUITRES.map(r=>`<div class="r${r.cmd?" hcmd":""}"><b>${rNom(r)}</b><span>${esc(r.l)}</span>${r.cmd?`<br><a class="cmd" href="${esc(r.cmd)}" target="_blank" rel="noopener">🛒 Commander en ligne</a>`:""}${rLien(r)}</div>`).join("");
   $("#pouce").innerHTML = POUCE.map(r=>{
     if(!r.o) return `<div class="r"><b>${rNom(r)}</b><span>${esc(r.l)}</span>${rLien(r)}</div>`;
     const h=r.o[idx]; const open=!!h;
