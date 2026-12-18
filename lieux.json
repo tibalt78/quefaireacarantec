@@ -23,7 +23,7 @@
   "lon": -3.90996,
   "precision": "lieu",
   "alias": [
-   "base nautique du kelenn"
+   "base nautique du kelenn", "base nautique kelenn"
   ],
   "evenements": 1,
   "a_placer": false,
