@@ -89,7 +89,10 @@ $("#fen").onchange=rendu;
 const SL=[[0,720],[720,1080],[1080,1440]];
 function creneau(e){const a=hm(e.h);if(a==null)return[0,1440];let b=hm(e.f);if(b==null||b<=a)b=a+120;return[a,b]}
 // événements légers : créneau horaire seul, sans installation (décidé avec Thomas)
-const LEGER=/dominos|tournoi de bridge|assembl[ée]e g[ée]n[ée]rale|m[ée]nop/i;const leger=e=>e.reg||e.leger||LEGER.test(e.t||"");
+const LEGER=/dominos|tournoi de bridge|assembl[ée]e g[ée]n[ée]rale|m[ée]nop/i;// règle auto (Thomas, 18/12) : contes et spectacles courts (≤ 2 h, fin connue) = créneau léger, sans blocage de la journée ni de la veille
+const COURT=/\bcontes?\b|spectacle/i;
+function court(e){if(!COURT.test(e.t||""))return false;const a=hm(e.h),b=hm(e.f);if(a==null)return false;if(b==null)return /\bcontes?\b/i.test(e.t||"");return b>a&&b-a<=120}
+const leger=e=>e.reg||e.leger||LEGER.test(e.t||"")||court(e);
 function veille(d){const t=pd(d);t.setDate(t.getDate()+1);return iso(t)}
 function occ(d){const m={};const ajout=(e,a,b,inst)=>{const x=lieuDe(e);if(!x||!dans(x)||(filtre&&x.id!==filtre)||e.annule)return;(m[x.id]=m[x.id]||[]).push({e,a,b,inst})};
   for(const e of evJour(d)){if(leger(e)){const [a,b]=creneau(e);ajout(e,a,b,false)}else ajout(e,0,1440,false)}
