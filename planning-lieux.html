@@ -50,7 +50,7 @@ const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const norm=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const TODAY=iso(new Date()); const FIN="2027-12-31";
 const VUES={salles:{titre:"Salles publiques",usage:"salle"},cb:{titre:"Extérieurs · centre-bourg",usage:"cb"}};
-let mois=new Date(TODAY.slice(0,7)+"-01"),jourSel=TODAY;let LIEUX=[],EV=[],WEEKLY=[],VAC=[],vue="salles",filtre="";
+let mois=new Date(TODAY.slice(0,7)+"-01"),jourSel=TODAY;let PER=[],LIEUX=[],EV=[],WEEKLY=[],VAC=[],vue="salles",filtre="";
 function tab(src,nom){const i=src.indexOf("const "+nom+" = [");if(i<0)return[];const j=src.indexOf("\n];",i)+3;return new Function(src.slice(i,j).replace("const "+nom+" =","return")+"")()}
 function lieuDe(e){if(e.c!=="Carantec")return null;const t=norm(e.l);let b=null,L=0;for(const x of LIEUX)for(const a of x.alias)if(a&&t.includes(a)&&a.length>L){b=x;L=a.length}return b}
 function dans(x){ // le lieu appartient-il à la vue ?
@@ -60,8 +60,10 @@ const inVac=d=>VAC.some(([a,b])=>d>=a&&d<=b);
 function jours(n){const o=[];const d=pd(TODAY);for(let k=0;k<=n;k++){const s=iso(d);if(s>FIN)break;o.push(s);d.setDate(d.getDate()+1)}return o}
 function evJour(d){const dt=pd(d),w=dt.getDay();
   const a=EV.filter(e=>e.d===d).map(e=>({...e,reg:false}));
+  // événements sur plusieurs jours (expos, salons) : la salle reste occupée chaque jour de la période, fermetures et fêtes comprises, installation la veille du 1er jour
+  const p=PER.filter(e=>e.from<=d&&d<=e.to).map(e=>({...e,d,h:"",reg:false,periode:true}));
   const b=WEEKLY.filter(e=>e.w===w&&!(e.vac&&inVac(d))&&!(e.sauf&&e.sauf.includes(d))&&(!e.n||(dt.getDate()-(e.dec||0)>=1&&Math.ceil((dt.getDate()-(e.dec||0))/7)===e.n))).map(e=>({...e,reg:true}));
-  return a.concat(b).filter(e=>e.c==="Carantec").sort((x,y)=>(hm(x.h)??720)-(hm(y.h)??720))}
+  return a.concat(p,b).filter(e=>e.c==="Carantec").sort((x,y)=>(hm(x.h)??720)-(hm(y.h)??720))}
 function rendu(){calendrier();if(vue==='salles'){$('#nb').textContent='';return}
   const L=$("#liste"),n=+$("#fen").value;let h="",tot=0,sans="";
   for(const d of jours(n)){
@@ -112,14 +114,14 @@ function calendrier(){
 }
 function detail(){const o=occ(jourSel),dt=pd(jourSel);let h=`<div class="j" style="position:static">${JOURS[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()]}</div>`;
   const ls=filtre?LIEUX.filter(x=>x.id===filtre):LIEUX.filter(dans);
-  for(const x of ls){const v=o[x.id];h+=`<div class="ev"><div class="h" style="color:${!v?"#2f8a7d":v.every(z=>z.inst)?"#d98a1f":"#d6453d"}">${!v?"Libre":v.every(z=>z.inst)?"Installation":"Occupée"}</div><div><div class="t">${esc(x.nom)}</div>${(v||[]).map(z=>`<div class="reg">${z.inst?"Veille au soir · installation pour demain : ":(leger(z.e)?"":"Journée entière · ")+esc(z.e.h||"journée")+(z.e.f?"→"+esc(z.e.f):"")+" · "}${esc(z.e.t)}${z.e.reg?" 🔁":""}</div>`).join("")}</div></div>`}
+  for(const x of ls){const v=o[x.id];h+=`<div class="ev"><div class="h" style="color:${!v?"#2f8a7d":v.every(z=>z.inst)?"#d98a1f":"#d6453d"}">${!v?"Libre":v.every(z=>z.inst)?"Installation":"Occupée"}</div><div><div class="t">${esc(x.nom)}</div>${(v||[]).map(z=>`<div class="reg">${z.inst?"Veille · installation pour demain : ":(leger(z.e)?"":"Journée entière · ")+esc(z.e.h||"journée")+(z.e.f?"→"+esc(z.e.f):"")+" · "}${esc(z.e.t)}${z.e.reg?" 🔁":""}</div>`).join("")}</div></div>`}
   $("#det").innerHTML=h}
 $("#cal").onclick=e=>{const b=e.target.closest(".c[data-d]");if(!b)return;jourSel=b.dataset.d;calendrier()};
 $("#pm").onclick=()=>{mois=new Date(mois.getFullYear(),mois.getMonth()-1,1);calendrier()};
 $("#nm").onclick=()=>{mois=new Date(mois.getFullYear(),mois.getMonth()+1,1);calendrier()};
 
 Promise.all([fetch("lieux.json").then(r=>r.json()),fetch("index.html").then(r=>r.text())]).then(([lx,src])=>{
-  LIEUX=lx;EV=tab(src,"EV");WEEKLY=tab(src,"WEEKLY");
+  LIEUX=lx;EV=tab(src,"EV");WEEKLY=tab(src,"WEEKLY");PER=tab(src,"PERIODS");
   // réservations de la Mairie relevées sur le planning affiché (20/12/2026), hors site public
   WEEKLY.push({w:2,vac:1,h:"9h",f:"10h",t:"Mairie · Kiliann SPORT",c:"Carantec",l:"Salle du Kelenn"},{w:2,vac:1,h:"13h",f:"16h30",t:"Mairie · Kiliann SPORT",c:"Carantec",l:"Salle du Kelenn"});
   const v=src.match(/const VACANCES = (\[\[.*?\]\]);/);VAC=v?JSON.parse(v[1]):[];
