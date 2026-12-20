@@ -96,7 +96,7 @@ const leger=e=>e.reg||e.leger||LEGER.test(e.t||"")||court(e);
 function veille(d){const t=pd(d);t.setDate(t.getDate()+1);return iso(t)}
 function occ(d){const m={};const ajout=(e,a,b,inst)=>{const x=lieuDe(e);if(!x||!dans(x)||(filtre&&x.id!==filtre)||e.annule)return;(m[x.id]=m[x.id]||[]).push({e,a,b,inst})};
   for(const e of evJour(d)){if(leger(e)){const [a,b]=creneau(e);ajout(e,a,b,false)}else ajout(e,0,1440,false)}
-  for(const e of evJour(veille(d)))if(!leger(e))ajout(e,1080,1440,true);
+  for(const e of evJour(veille(d)))if(!leger(e))ajout(e,540,1200,true); // veille : 9h–20h (relevé du planning affiché, Grain de Sel 12/12)
   return m}
 function calendrier(){
   const salle=vue==="salles";$("#calw").style.display=salle?"":"none";$("#fenw").style.display=salle?"none":"";$("#liste").style.display=salle?"none":"";
@@ -120,6 +120,8 @@ $("#nm").onclick=()=>{mois=new Date(mois.getFullYear(),mois.getMonth()+1,1);cale
 
 Promise.all([fetch("lieux.json").then(r=>r.json()),fetch("index.html").then(r=>r.text())]).then(([lx,src])=>{
   LIEUX=lx;EV=tab(src,"EV");WEEKLY=tab(src,"WEEKLY");
+  // réservations de la Mairie relevées sur le planning affiché (20/12/2026), hors site public
+  WEEKLY.push({w:2,h:"9h",f:"10h",t:"Mairie · Kiliann SPORT",c:"Carantec",l:"Salle du Kelenn"},{w:2,h:"13h",f:"16h30",t:"Mairie · Kiliann SPORT",c:"Carantec",l:"Salle du Kelenn"});
   const v=src.match(/const VACANCES = (\[\[.*?\]\]);/);VAC=v?JSON.parse(v[1]):[];
   puces();rendu();
 }).catch(()=>{$("#liste").innerHTML='<div class="vide">Impossible de charger les données.</div>'});
