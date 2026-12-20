@@ -121,7 +121,7 @@ $("#nm").onclick=()=>{mois=new Date(mois.getFullYear(),mois.getMonth()+1,1);cale
 Promise.all([fetch("lieux.json").then(r=>r.json()),fetch("index.html").then(r=>r.text())]).then(([lx,src])=>{
   LIEUX=lx;EV=tab(src,"EV");WEEKLY=tab(src,"WEEKLY");
   // réservations de la Mairie relevées sur le planning affiché (20/12/2026), hors site public
-  WEEKLY.push({w:2,h:"9h",f:"10h",t:"Mairie · Kiliann SPORT",c:"Carantec",l:"Salle du Kelenn"},{w:2,h:"13h",f:"16h30",t:"Mairie · Kiliann SPORT",c:"Carantec",l:"Salle du Kelenn"});
+  WEEKLY.push({w:2,vac:1,h:"9h",f:"10h",t:"Mairie · Kiliann SPORT",c:"Carantec",l:"Salle du Kelenn"},{w:2,vac:1,h:"13h",f:"16h30",t:"Mairie · Kiliann SPORT",c:"Carantec",l:"Salle du Kelenn"});
   const v=src.match(/const VACANCES = (\[\[.*?\]\]);/);VAC=v?JSON.parse(v[1]):[];
   puces();rendu();
 }).catch(()=>{$("#liste").innerHTML='<div class="vide">Impossible de charger les données.</div>'});
