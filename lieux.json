@@ -8,7 +8,8 @@
   "lon": -3.91477,
   "precision": "lieu",
   "alias": [
-   "bar des sports bds"
+   "bar des sports bds",
+   "bar des sports bds 6 place de la liberation"
   ],
   "evenements": 2,
   "a_placer": false,
@@ -23,7 +24,8 @@
   "lon": -3.90996,
   "precision": "lieu",
   "alias": [
-   "base nautique du kelenn", "base nautique kelenn"
+   "base nautique du kelenn",
+   "base nautique kelenn"
   ],
   "evenements": 1,
   "a_placer": false,
@@ -363,5 +365,69 @@
   "evenements": 1,
   "a_placer": true,
   "usage": "salle"
+ },
+ {
+  "id": "carantec--galerie-d-art-difference",
+  "nom": "Galerie d'art Différence",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "galerie d art difference"
+  ],
+  "evenements": 0,
+  "a_placer": true,
+  "note": "Commerce, galerie ou lieu privé : ne pas classer en extérieur ni en salle publique (Thomas, 20/12/2026).",
+  "usage": "autre"
+ },
+ {
+  "id": "carantec--atelier-basset",
+  "nom": "Atelier Basset",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "atelier basset"
+  ],
+  "evenements": 0,
+  "a_placer": true,
+  "note": "Commerce, galerie ou lieu privé : ne pas classer en extérieur ni en salle publique (Thomas, 20/12/2026).",
+  "usage": "autre"
+ },
+ {
+  "id": "carantec--musee-maritime",
+  "nom": "Musée maritime",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "musee maritime"
+  ],
+  "evenements": 0,
+  "a_placer": true,
+  "note": "Commerce, galerie ou lieu privé : ne pas classer en extérieur ni en salle publique (Thomas, 20/12/2026).",
+  "usage": "autre"
+ },
+ {
+  "id": "carantec--boulangerie-pouliquen",
+  "nom": "Boulangerie-salon de thé Pouliquen",
+  "commune": "Carantec",
+  "adresse": null,
+  "lat": 48.66859,
+  "lon": -3.91439,
+  "precision": "commune",
+  "alias": [
+   "pouliquen"
+  ],
+  "evenements": 0,
+  "a_placer": true,
+  "note": "Commerce, galerie ou lieu privé : ne pas classer en extérieur ni en salle publique (Thomas, 20/12/2026).",
+  "usage": "autre"
  }
 ]
