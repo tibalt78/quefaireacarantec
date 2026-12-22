@@ -72,4 +72,7 @@ $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!
 rendu()}
 $("#q").addEventListener("input",rendu); addEventListener("hashchange",rendu);
 fetch("associations.json").then(r=>r.json()).then(d=>{ASSOS=d;init()}).catch(()=>{$("#liste").innerHTML='<div class="vide">Impossible de charger les fiches. Réessayez plus tard.</div>'});
-</script></body></html>
+</script>
+<!-- Compteur de visites GoatCounter (sans cookies) -->
+<script data-goatcounter="https://quefaireacarantec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

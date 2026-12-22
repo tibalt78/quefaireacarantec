@@ -182,5 +182,8 @@ button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:8px;backgr
   </form>
   <p class="pied">Les propositions sont vérifiées avant publication. Un événement dont la date n'est pas confirmée ne sera pas publié.</p>
 <?php endif; ?>
-</div></body>
+</div>
+<!-- Compteur de visites GoatCounter (sans cookies) -->
+<script data-goatcounter="https://quefaireacarantec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
 </html>
