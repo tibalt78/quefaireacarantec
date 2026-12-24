@@ -78,6 +78,33 @@ h2{font-size:24px;margin:4px 0 4px}
 .slot{background:#fff;border-radius:8px;padding:4px 9px;font-weight:700;font-size:14px}
 .callot small{display:block;color:var(--ink2);font-size:12px;margin-top:5px}
 .callot.none .slot{color:var(--coral)}
+/* CALLOT (style des stories) */
+.c2{background:#fff;border-radius:24px;padding:16px 16px 14px;margin-bottom:18px;box-shadow:0 8px 24px rgba(35,34,60,.12)}
+.c2 .ch{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.c2 .ch img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:0 0 auto}
+.c2 .ch b{display:inline-block;background:#23223C;color:#fff;font-size:14px;font-weight:700;border-radius:10px;padding:3px 12px;line-height:1.3}
+.c2 .gm{display:inline-block;background:#007884;color:#fff;font-weight:700;font-size:12.5px;border-radius:10px;padding:2px 10px;margin-top:6px}
+.c2 .etat{display:inline-block;color:#fff;font-weight:800;font-size:16px;border-radius:999px;padding:6px 16px;margin:0 0 10px;background:#D1495B}
+.c2 .etat.ok{background:#2F9E5B}
+.c2 .cs{display:flex;flex-wrap:wrap;gap:8px}
+.c2 .cr{display:inline-flex;flex-direction:column;background:#2F9E5B;color:#fff;border-radius:14px;padding:6px 14px}
+.c2 .cr b{font-size:19px;font-weight:800;line-height:1.2;white-space:nowrap}
+.c2 .cr small,.c2 .cr i{font-size:12px;opacity:.92;font-weight:600;font-style:normal;margin:0;display:inline}
+.c2 .cr.nuit{background:#23223C;color:#FFC93C}
+.c2 .cr.suite{background:#e6e3ee;color:#4a4a62}.c2 .cr.suite b{font-size:15px}
+.c2 .non{display:inline-flex;flex-direction:column;background:#23223C;color:#fff;border-radius:14px;padding:6px 14px;font-weight:800;font-size:17px}
+.c2 .non small{font-weight:600;font-size:12px;opacity:.85;margin:0}
+.c2 .bar{position:relative;height:8px;border-radius:5px;background:#f0dee2;margin:14px 2px 20px}
+.c2 .bar i{position:absolute;top:0;bottom:0;background:#2F9E5B;border-radius:5px}
+.c2 .bar em{position:absolute;top:12px;transform:translateX(-50%);font-style:normal;font-size:10.5px;color:#9a9aae}
+.c2 .bar .pt{position:absolute;top:-5px;width:6px;height:18px;margin-left:-3px;background:#C8287A;border-radius:3px}
+.c2 .src{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.cgrid .c2{margin:0;box-shadow:0 4px 14px rgba(35,34,60,.08)}
+.cgrid .c2.today{outline:3px solid #2F9E5B}
+.cgrid .gm{margin-bottom:8px}
+.cgrid h3{margin:0 0 8px;font-size:17px;font-weight:700}
+.cgrid h3 span{margin-left:8px;background:#F2C230;color:#23223C;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px}
 /* EVENTS */
 .group{margin:18px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:8px}
 .group:after{content:"";flex:1;height:1px;background:var(--line)}
@@ -281,7 +308,7 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
   <h2>Passer à l'île Callot</h2>
   <p class="sub">Créneaux où la route submersible est praticable, d'après le calendrier de la Mairie de Carantec (données Shom). <a href="/callot.html">Tous les horaires et le statut en direct →</a></p>
   <div class="warn">⚠️ Les horaires peuvent varier avec la météo (vent, pression). Ne vous engagez jamais sur la route si la mer est déjà dessus, et repartez avant la fin du créneau.</div>
-  <table class="ctable" id="ctable"></table>
+  <div class="cgrid" id="ctable"></div>
 </section>
 
 </main>
@@ -961,8 +988,39 @@ const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const CALLOT = {};
 CALLOT_RAW.split("\n").forEach(line=>{
   const [d,sl,co]=line.trim().split(" ");
-  CALLOT[d]={slots: sl==="AUCUN"?[]:sl.split(",").map(s=>s.replace("-"," → ").replace("24h00","minuit").replace(/^00h00/,"minuit")),coef:co};
+  CALLOT[d]={slots: sl==="AUCUN"?[]:sl.split(",").map(s=>s.replace("-"," → ").replace("24h00","minuit").replace(/^00h00/,"minuit")),coef:co,raw:sl==="AUCUN"?[]:sl.split(",").map(x=>x.split("-"))};
 });
+/* Callot : présentation « stories » (créneaux avec coefficient par marée, frise, statut en direct) */
+const cMin=t=>{const m=/^(\d+)h(\d+)/.exec(t);return +m[1]*60+ +m[2]};
+const cH=t=>t.replace("24h00","minuit").replace("00h00","minuit").replace(/^0/,"");
+function cPills(d,live){
+  const c=CALLOT[d], nd=new Date(pd(d)); nd.setDate(nd.getDate()+1); const nx=CALLOT[iso(nd)];
+  const cs=c.coef?c.coef.split(","):[]; let n=0; const rg=c.raw.map(([a])=>a==="00h00"?null:n++);
+  const cf=rg.map(r=>r===null?null:(cs.length===n?cs[r]:(cs.length===1?cs[0]:null)));
+  let h="", st=null; const now=new Date(), nm=now.getHours()*60+now.getMinutes();
+  c.raw.forEach(([a,b],i)=>{
+    let fin=cH(b), suite="", em=cMin(b);
+    if(b==="24h00"&&nx&&nx.raw[0]&&nx.raw[0][0]==="00h00"){fin=cH(nx.raw[0][1]);suite=" <i>(nuit suivante)</i>";em=1440+cMin(nx.raw[0][1]);}
+    if(a==="00h00"){h+=`<span class="cr suite"><b>minuit → ${cH(b)}</b><small>suite de la veille</small></span>`;if(live&&nm<cMin(b))st={ok:1,fin:cH(b)};return;}
+    const nuit=cMin(a)<360||cMin(a)>=1260;
+    h+=`<span class="cr${nuit?" nuit":""}"><b>${cH(a)} → ${fin}</b>${suite}${cf[i]?`<small>coef. ${cf[i]}</small>`:""}</span>`;
+    if(live&&!st){ if(nm>=cMin(a)&&nm<em)st={ok:1,fin:fin}; else if(nm<cMin(a))st={ok:0,next:cH(a)}; }
+  });
+  return {h,st};
+}
+function cBar(raw,live){
+  if(!raw.length)return "";
+  const seg=raw.map(([a,b])=>`<i style="left:${cMin(a)/14.4}%;width:${(cMin(b)-cMin(a))/14.4}%"></i>`).join("");
+  const n=new Date(), pt=live?`<span class="pt" style="left:${(n.getHours()*60+n.getMinutes())/14.4}%"></span>`:"";
+  return `<div class="bar" aria-hidden="true">${seg}${pt}<em style="left:0">0h</em><em style="left:25%">6h</em><em style="left:50%">12h</em><em style="left:75%">18h</em><em style="left:100%">24h</em></div>`;
+}
+function cInner(d,live){
+  const c=CALLOT[d], cm=Math.max(0,...(c.coef||"").split(",").map(x=>+x||0));
+  const gm=cm>=90?`<span class="gm">🌊 Grande marée · coef. ${cm}</span>`:"";
+  if(!c.raw.length) return {gm,body:'<div class="cs"><span class="non">Pas de passage<small>coefficient trop faible</small></span></div>',st:null};
+  const {h,st}=cPills(d,live);
+  return {gm,body:`<div class="cs">${h}</div>${cBar(c.raw,live)}`,st};
+}
 
 let sel = TODAY, cat = null, onlyC = false;
 try{ const s=JSON.parse(localStorage.getItem("qfc")||"{}"); onlyC=!!s.onlyC; }catch(e){}
@@ -1053,11 +1111,11 @@ function renderDay(){
   // Callot
   const c=CALLOT[sel];
   if(c && !onlyC || c && onlyC){
-    $("#callotDay").innerHTML = `<div class="callot ${c.slots.length?"":"none"}"><img src="img/callot.jpg" alt="">
-      <div><b>Passage vers l'île Callot</b>
-      <div class="slots">${c.slots.length?c.slots.map(s=>`<span class="slot">${s}</span>`).join(""):'<span class="slot">Pas de passage (coefficient trop faible)</span>'}</div>
-      <small>${c.coef?"Coefficient "+c.coef.replace(","," / ")+" · ":""}Horaires indicatifs, selon la météo · source : Mairie de Carantec (Shom)</small></div></div>`;
-  } else $("#callotDay").innerHTML = sel>"2027-06-30" ? `<div class="callot none"><img src="img/callot.jpg" alt=""><div><b>Passage vers l'île Callot</b><small>Horaires de juillet à décembre 2027 à venir.</small></div></div>` : "";
+    const live=sel===TODAY, ci=cInner(sel,live);
+    const et=ci.st?`<div class="etat ${ci.st.ok?"ok":""}">${ci.st.ok?"✅ Route praticable · retour avant "+ci.st.fin:"🌊 Route submergée · prochain passage "+ci.st.next}</div>`:"";
+    $("#callotDay").innerHTML = `<div class="c2"><div class="ch"><img src="img/callot.jpg" alt=""><div><b>Passage vers l'île Callot</b><br>${ci.gm}</div></div>${et}${ci.body}
+      <small class="src">Horaires indicatifs, selon la météo · source : Mairie de Carantec (Shom)</small></div>`;
+  } else $("#callotDay").innerHTML = sel>"2027-06-30" ? `<div class="c2"><div class="ch"><img src="img/callot.jpg" alt=""><div><b>Passage vers l'île Callot</b></div></div><small class="src">Horaires de juillet à décembre 2027 à venir.</small></div>` : "";
   // Événements
   const {dated,weekly}=eventsFor(sel);
   const periods = PERIODS.filter(p=>sel>=p.from&&sel<=p.to);
@@ -1133,9 +1191,8 @@ function renderWeek(){
 function renderCallot(){
   let h="";
   Object.keys(CALLOT).filter(d=>d>=TODAY).forEach(d=>{
-    const dt=pd(d), c=CALLOT[d], we=dt.getDay()===0||dt.getDay()===6;
-    h+=`<tr class="${we?"we":""} ${d===TODAY?"today":""}"><td style="white-space:nowrap;text-transform:capitalize">${JOURS[dt.getDay()].slice(0,3)}. ${dt.getDate()} ${MC[dt.getMonth()]}</td>
-      <td>${c.slots.length?c.slots.join("<br>"):'<span style="color:var(--coral)">Pas de passage</span>'}</td><td class="c">${c.coef?"coef. "+c.coef.replace(","," / "):""}</td></tr>`;
+    const dt=pd(d), ci=cInner(d,false), t=d===TODAY;
+    h+=`<article class="c2${t?" today":""}"><h3>${JOURS[dt.getDay()].charAt(0).toUpperCase()+JOURS[dt.getDay()].slice(1)} ${dt.getDate()===1?"1er":dt.getDate()} ${MOIS[dt.getMonth()]}${t?"<span>aujourd'hui</span>":""}</h3>${ci.gm}${ci.body}</article>`;
   });
   $("#ctable").innerHTML=h;
 }
