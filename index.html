@@ -683,8 +683,8 @@ const RESTOS = [
  {n:"La Table de Ty Pot",l:"Bourg",h:"12h / 19h",j:"00 11 11 11 11 11 10",spec:{"2026-12-20":"11","2026-12-21":"11","2026-12-24":"00","2026-12-25":"00","2026-12-27":"11","2026-12-28":"11"},u:"https://www.facebook.com/latabledetypot",un:"Page Facebook"},
  {n:"Crêperie Ty Crêp'itante",l:"Bourg · place de l'Église",h:"12h-14h / 18h30-20h30 · dim. 11h30-14h",j:"00 11 11 11 11 11 10",spec:{"2026-12-24":"10","2026-12-25":"00","2026-12-31":"10","2027-01-01":"00"}},
  {n:"Crêperie La Chaise du Curé",l:"Bourg · dim. 12h–16h",h:"12h / 19h",j:"00 00 00 01 11 11 10",spec:{"2026-12-14":"00","2026-12-15":"00","2026-12-16":"00","2026-12-17":"00","2026-12-24":"10","2026-12-25":"00","2026-12-31":"10","2027-01-01":"00"},u:"https://www.baiedemorlaix.bzh/en/restaurant/creperie-la-chaise-du-cure-resbre029fs000l0-2/",un:OT},
- {n:"Restaurant du Golf",l:"Golf · cuisine de Nicolas Carro",h:"lun.–mar. snack · mer.–sam. bistronomie · dim. brunch 10h–14h",j:"10 10 10 10 10 10 10",m:["snack","snack","midi","midi","midi","midi","brunch"],u:"https://www.golf-baiedemorlaix.bzh/fr/les-midis-du-golf",un:"Site du golf"},
- {n:"Le Petit Relais",l:"Plage du Kélenn · restaurant-bar de plage · dès le 21/12",h:"12h / 18h45",j:"11 11 00 11 11 11 11",spec:{"2026-12-01":"00","2026-12-02":"00","2026-12-03":"00","2026-12-04":"00","2026-12-05":"00","2026-12-06":"00","2026-12-07":"00","2026-12-08":"00","2026-12-09":"00","2026-12-10":"00","2026-12-11":"00","2026-12-12":"00","2026-12-13":"00","2026-12-14":"00","2026-12-15":"00","2026-12-16":"00","2026-12-17":"00","2026-12-18":"00","2026-12-19":"00","2026-12-20":"00"},u:"https://le-petit-relais.com",un:"Site du restaurant"},
+ {n:"Restaurant du Golf",l:"Golf · snack en janvier-février",h:"snack tous les jours · 11h–18h (pas de service restaurant ni de brunch)",j:"10 10 10 10 10 10 10",m:["snack","snack","snack","snack","snack","snack","snack"],u:"https://www.golf-baiedemorlaix.bzh/fr/les-midis-du-golf",un:"Site du golf"},
+ {n:"Le Petit Relais",l:"Plage du Kélenn · restaurant-bar de plage",h:"12h / 18h45 · ven.–dim. de janvier à mars",j:"00 00 00 00 11 11 11",spec:{"2026-12-21":"11","2026-12-22":"11","2026-12-24":"11","2026-12-28":"11","2026-12-29":"11","2026-12-31":"11","2026-12-01":"00","2026-12-02":"00","2026-12-03":"00","2026-12-04":"00","2026-12-05":"00","2026-12-06":"00","2026-12-07":"00","2026-12-08":"00","2026-12-09":"00","2026-12-10":"00","2026-12-11":"00","2026-12-12":"00","2026-12-13":"00","2026-12-14":"00","2026-12-15":"00","2026-12-16":"00","2026-12-17":"00","2026-12-18":"00","2026-12-19":"00","2026-12-20":"00"},u:"https://le-petit-relais.com",un:"Site du restaurant"},
  {n:"Carantec Pizza",l:"Rue Albert Louppe",h:"18h–21h",j:"01 01 00 00 01 01 01",u:"https://www.carantecpizza.com/",un:"Site du restaurant"}
 ];
 
@@ -699,14 +699,14 @@ const POUCE = [
  {n:"Le Chalet gourmand",l:"Glaces · crêpes · churros · plage du Kélenn",o:["11h–19h","11h–19h","11h–19h","11h–19h","11h–19h","11h–19h","11h–19h"]}
 ];
 
-// #ouboire — Où boire un verre (horaires lun→dim, "" = fermé ; maj 2026-11-28, source Google Maps et sites)
+// #ouboire — Où boire un verre (horaires lun→dim, "" = fermé ; maj 2026-12-26, horaires reconduits, fiche OT pour Le Petit Relais)
 const BARS = [
  {"n": "Ho' Penn Bar", "l": "Bar · 34 rue Pasteur", "o": ["17h30–1h", "", "", "17h30–1h", "17h30–1h", "17h30–1h", "17h30–1h"]},
  {"n": "Bar des Sports (BDS)", "l": "Bar · 6 pl. de la Libération", "o": ["", "17h30–21h30", "17h30–21h", "11h–13h30 / 17h30–21h30", "17h30–1h30", "17h30–1h30", ""], "u": "https://bds-carantec.pages.dev", "un": "Site du bar"},
  {"n": "L'Antidote", "l": "Bar · 1 rue Pasteur", "o": ["17h–22h", "17h–22h", "17h–22h", "", "17h–22h", "17h–22h", "17h–22h"]},
  {"n": "Café Central", "l": "Bar-tabac · 4 pl. de la Libération", "o": ["7h30–19h30", "", "7h30–19h30", "7h30–19h30", "7h30–19h30", "9h–19h30", "8h30–19h30"]},
  {"n": "Les Ondes", "l": "Bar-tabac · 1 av. des Français Libres", "o": ["8h30–19h30", "7h30–19h30", "7h30–19h30", "7h30–19h30", "7h30–20h", "8h30–20h", "9h–13h"]},
- {"n": "Le Petit Relais", "l": "Restaurant-bar de plage · 4 plage du Kélenn · dès le 21/12", "from": "2026-12-21", "o": ["12h–14h30 / 18h45–21h30", "12h–14h30 / 18h45–21h30", "", "12h–14h30 / 18h45–21h30", "12h–14h30 / 18h45–21h30", "12h–14h30 / 18h45–21h30", "12h–14h30 / 18h45–21h30"], "u": "https://le-petit-relais.com", "un": "Site du restaurant"}
+ {"n": "Le Petit Relais", "l": "Restaurant-bar de plage · 4 plage du Kélenn · ven.–dim. de janvier à mars", "from": "2026-12-21", "o": ["", "", "", "", "12h–14h30 / 18h45–21h30", "12h–14h30 / 18h45–21h30", "12h–14h30 / 18h45–21h30"], "u": "https://le-petit-relais.com", "un": "Site du restaurant"}
 ];
 // Un café en boutique (rubrique discrète, 14/11/2026)
 const CAFES = [
