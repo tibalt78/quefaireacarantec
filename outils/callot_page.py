@@ -203,7 +203,7 @@ avec votre prénom, ou identifiez <b>@quefaireacarantec</b> sur Instagram. Les p
 avec votre nom. En nous les envoyant, vous acceptez cette publication.</div>
 <p>Chaque jour, les horaires de Callot sont aussi publiés en story et en vidéo sur Facebook et Instagram : <b>@quefaireacarantec</b>.</p>
 <footer>Page indépendante et bénévole, non officielle. Horaires du {jour1(debut)} {MOIS[debut.month]} {debut.year} au {jour1(fin)} {MOIS[fin.month]} {fin.year}.
-· <a href="/">Agenda</a> · <a href="/carte.html">Carte du jour</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>
+· <a href="/">Agenda</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>
 </div>
 <script>
 const CR={data};

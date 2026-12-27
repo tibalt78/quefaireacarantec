@@ -196,10 +196,6 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
 @media(min-width:700px){.brand .q{width:86px}.brand .b1{font-size:16px}.brand .b2{font-size:76px}.brand .b3{font-size:15px}}
 @media(min-width:700px){h1{font-size:46px}.hero{height:380px}.restos{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}.week{grid-template-columns:1fr 1fr}}
 
-/* Restos et bars bien visibles (demande de Thomas, 12/11/2026) */
-.tab.tresto{background:var(--gold);color:var(--ink)}
-.tab.tbar{background:var(--mag);color:#fff}
-.tab.tcarte{background:var(--sea);color:#fff;text-decoration:none}
 .group.gresto,.group.gpouce,.group.gbar,.group.gbiere{font-size:13.5px;letter-spacing:.06em;padding:10px 14px;border-radius:12px;margin-top:26px}
 .group.gresto,.group.gpouce{background:var(--gold);color:var(--ink)}
 .group.gbar,.group.gbiere{background:var(--mag);color:#fff}
@@ -235,6 +231,44 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
 .hero p{display:none}.hero .hill{width:46%;max-width:190px;margin:0;align-self:center;flex:0 0 auto}}
 @media(max-width:380px){.hero .h1b{font-size:34px}.hero .h1a{font-size:14px}}
 @media(min-width:700px){.hero .wrap{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:20px}.hero h1{font-size:36px}.hero .h1b{font-size:78px}.hero .h1c{font-size:26px}.hero p{font-size:15.5px;max-width:400px}.hero .hill{width:min(50%,430px);margin:0;align-self:center}}
+
+/* Simplification du 27/12/2026 : bandeau Callot, titres Carantec / autour, filtre replié */
+[hidden]{display:none!important}
+main section{scroll-margin-top:70px}
+#jour{padding-top:14px}
+.cb{border-radius:16px;color:#fff;margin:0 0 12px;background:#a92f43}
+.cb.ok{background:#1f6f43}.cb.bientot{background:#9a4b00}.cb.sans{background:#4a4a62}
+.cb summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:64px;border-radius:16px}
+.cb summary::-webkit-details-marker{display:none}
+.cb summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cb summary span{flex:1;min-width:0}
+.cb small{display:block;font-size:13px;font-weight:500;line-height:1.35}
+.cb summary b{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.cb summary:after{content:"";width:9px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 4px 0 0;flex:none}
+.cb[open] summary:after{transform:rotate(225deg);margin-top:4px}
+.cb .cd{background:#fff;color:var(--ink);margin:0 4px 4px;border-radius:0 0 13px 13px;padding:12px 14px;font-size:14px}
+.cb .cd p{margin:0 0 6px}.cb .cd .src{font-size:12.5px;color:var(--ink2)}
+.cb .cd a{font-weight:600;color:#1f685e}
+@media(min-width:700px){.cb summary b{font-size:26px}}
+.filtre{border:1px solid #cfc7ba;background:var(--card);border-radius:999px;padding:8px 16px;font:600 13.5px Poppins,system-ui,sans-serif;color:var(--ink);cursor:pointer;flex:none}
+.filtre.actif{background:var(--sea);border-color:var(--sea);color:#fff}
+.dayhead{align-items:center}
+.dayhead h3{font-size:23px;line-height:1.2}
+.zone{font:700 19px/1.25 Poppins,system-ui,sans-serif;margin:16px 0 8px;color:#b01f68}
+.zone.autour{color:#1f685e;margin-top:24px}
+.rien{margin:0 0 8px;color:var(--ink2);font-size:14px}
+details.repli{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0 0;padding:0 12px}
+details.repli summary{cursor:pointer;padding:13px 2px;font-weight:600;font-size:14.5px}
+details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
+#dayList .zone+.ev{margin-top:0}
+.replis{margin-top:24px}
+.jnav{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+.jnav b{flex:1;text-align:center;font-size:15.5px}
+.jnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+.plusliens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.plusliens a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;font-weight:600;text-decoration:none;color:var(--ink);text-align:center}
+@media(max-width:430px){.tabs .wrap{gap:2px;padding-left:10px;padding-right:10px;justify-content:space-between}.tab{padding:9px 11px;font-size:13.5px}}
+@media(max-width:350px){.tab{padding:9px 8px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -250,31 +284,37 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
 </header>
 
 <nav class="tabs"><div class="wrap">
-  <button class="tab on" data-tab="jour">📅 Jour par jour</button>
-  <button class="tab go tresto" data-go="restosTitle">🍽️ Restos</button>
-  <button class="tab go tbar" data-go="barsTitle">🍺 Bars</button>
-  <button class="tab go" data-go="huitresTitle">🦪 Huîtres</button>
-  <button class="tab" data-tab="continu">🎨 En ce moment</button>
-  <button class="tab" data-tab="callot">🌊 Île Callot</button>
-  <a class="tab tcarte" href="carte.html">🗺️ Carte du jour</a>
-  <a class="tab" href="associations.html">🤝 Associations</a>
+  <button class="tab on" data-tab="jour">Agenda</button>
+  <button class="tab" data-tab="manger">Manger &amp; boire</button>
+  <button class="tab" data-tab="callot">Île Callot</button>
+  <button class="tab" data-tab="plus">Plus</button>
 </div></nav>
 
 <main class="wrap">
 
-<!-- JOUR PAR JOUR -->
+<!-- AGENDA : Callot en un bandeau, puis Carantec, puis les environs (simplification du 27/12/2026) -->
 <section id="jour" class="on">
+  <div id="callotNow"></div>
   <div class="strip" id="strip"></div>
-  <div class="row" id="cats"></div>
-  <div class="row" style="margin-top:-6px">
-    <label class="toggle" style="margin-left:0"><input type="checkbox" id="onlyC"> Carantec seulement</label>
-  </div>
-  <div class="dayhead"><h3 id="dayTitle"></h3><span id="dayCount"></span></div>
-  <div id="callotDay"></div>
+  <div class="dayhead"><h3 id="dayTitle"></h3><button type="button" class="filtre" id="btnFiltre" aria-expanded="false" aria-controls="cats">Filtrer</button></div>
+  <div class="row" id="cats" hidden></div>
   <div id="dayList"></div>
+</section>
+
+<!-- MANGER & BOIRE -->
+<section id="manger">
+  <h2>Manger &amp; boire à Carantec</h2>
+  <div class="jnav"><button type="button" id="jPrev" aria-label="Jour précédent">‹</button><b id="mangerJour" aria-live="polite"></b><button type="button" id="jNext" aria-label="Jour suivant">›</button></div>
+  <div class="row" id="mNav">
+    <button type="button" class="chip" data-go="restosTitle">🍽️ Restos</button>
+    <button type="button" class="chip" data-go="pouceTitle">🥐 Sur le pouce</button>
+    <button type="button" class="chip" data-go="huitresTitle">🦪 Huîtres</button>
+    <button type="button" class="chip" data-go="barsTitle">🍺 Bars</button>
+    <button type="button" class="chip" data-go="aperoTitle">🧺 Apéro</button>
+  </div>
   <div class="group gresto" id="restosTitle">🍽️ Restos ouverts à Carantec</div>
   <div class="restos" id="restos"></div>
-  <div class="group gpouce">🥐 Sur le pouce / traiteur / pour se faire plaisir</div>
+  <div class="group gpouce" id="pouceTitle">🥐 Sur le pouce / traiteur / pour se faire plaisir</div>
   <div class="restos" id="pouce"></div>
   <div class="group gpouce" id="huitresTitle">🦪 Huîtres et viviers de Carantec</div>
   <p class="sub" style="margin:-4px 0 10px">Vente directe chez les producteurs, pointe de Pen Al Lann et Le Varquez. Pensez à appeler avant de venir pour connaître les horaires.</p>
@@ -286,13 +326,14 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
   <div class="restos" id="bieres"></div>
   <div class="group gcafe">☕ Un café en boutique</div>
   <div class="restos" id="cafes"></div>
-  <div class="group gbar">🧺 Pour l'apéro à la maison</div>
+  <div class="group gbar" id="aperoTitle">🧺 Pour l'apéro à la maison</div>
   <p class="sub" style="margin:-4px 0 10px">À acheter pour déguster chez soi.</p>
   <div class="restos" id="apero"></div>
 </section>
 
-<!-- EN CE MOMENT -->
-<section id="continu">
+<!-- PLUS : associations, proposer, expos, toute l'année -->
+<section id="plus">
+  <div class="plusliens"><a href="associations.html">🤝 Les associations</a><a href="/proposer/">📝 Proposer un événement</a></div>
   <h2>En ce moment</h2>
   <p class="sub">Expositions et animations qui durent plusieurs jours, plusieurs semaines ou toute l'année.</p>
   <div class="cards" id="expos"></div>
@@ -1033,9 +1074,7 @@ function cInner(d,live){
   return {gm,body:`<div class="cs">${h}</div>${cBar(c.raw,live)}`,st};
 }
 
-let sel = TODAY, cat = null, onlyC = false;
-try{ const s=JSON.parse(localStorage.getItem("qfc")||"{}"); onlyC=!!s.onlyC; }catch(e){}
-$("#onlyC").checked = onlyC;
+let sel = TODAY, cat = null, filtreOuvert = false;
 
 function inVac(d){return VACANCES.some(([a,b])=>d>=a&&d<=b)}
 function eventsFor(d){
@@ -1044,7 +1083,7 @@ function eventsFor(d){
   const weekly = WEEKLY.filter(e=>e.w===w && !(e.vac&&inVac(d)) && !(e.sauf&&e.sauf.includes(d)) && (!e.n || (dt.getDate()-(e.dec||0)>=1 && Math.ceil((dt.getDate()-(e.dec||0))/7)===e.n))).map(e=>({...e,type:"week"}));
   return {dated, weekly};
 }
-function filt(list){return list.filter(e=>(!cat||e.k===cat)&&(!onlyC||e.c==="Carantec"))}
+function filt(list){return list.filter(e=>(!cat||e.k===cat))}
 
 /* Pastilles « association » : cliquer ouvre un volet avec l'essentiel (données : associations.json) */
 let ASSOS=[];
@@ -1085,7 +1124,6 @@ function evHTML(e){
     <div class="ti">${esc(e.t)}</div>
     <div class="pl">📍 ${esc(e.c)}${e.l?" · "+esc(e.l):""}</div>
     <div class="meta"><span class="tag cat" style="background:${C.c}">${C.e} ${C.l}</span>
-      ${e.c==="Carantec"?'<span class="tag here">Carantec</span>':""}
       ${e.p?`<span class="tag price">${esc(e.p)}</span>`:""}
       ${e.don?'<span class="tag don">📞 Dons au 36 37</span>':""}
       ${e.conf?'<span class="tag conf">horaire à confirmer</span>':""}
@@ -1108,42 +1146,68 @@ function buildStrip(){
   const on=$("#strip .d.on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
 }
 
-function buildCats(){
-  let h=`<button class="chip ${!cat?"on":""}" data-k="">Tout</button>`;
-  for(const k in CATS) h+=`<button class="chip ${cat===k?"on":""}" data-k="${k}">${CATS[k].e} ${CATS[k].l}</button>`;
-  $("#cats").innerHTML=h;
-  $("#cats").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.k||null;buildCats();renderDay();});
+/* Filtre : replié derrière un bouton, seulement les thèmes présents ce jour-là */
+function buildCats(tous){
+  const la=Object.keys(CATS).filter(k=>tous.some(e=>e.k===k));
+  if(cat&&!la.includes(cat)) cat=null;
+  const b=$("#btnFiltre"), z=$("#cats");
+  b.hidden=la.length<2; if(b.hidden) filtreOuvert=false;
+  b.textContent=cat?"Filtre : "+CATS[cat].l:"Filtrer";
+  b.classList.toggle("actif",!!cat); b.setAttribute("aria-expanded",filtreOuvert); z.hidden=!filtreOuvert;
+  z.innerHTML=`<button type="button" class="chip ${!cat?"on":""}" aria-pressed="${!cat}" data-k="">Tout</button>`+la.map(k=>`<button type="button" class="chip ${cat===k?"on":""}" aria-pressed="${cat===k}" data-k="${k}">${CATS[k].e} ${CATS[k].l}</button>`).join("");
+  z.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{cat=c.dataset.k||null;filtreOuvert=false;renderDay();b.focus();});
 }
+$("#btnFiltre").onclick=()=>{filtreOuvert=!filtreOuvert;$("#cats").hidden=!filtreOuvert;$("#btnFiltre").setAttribute("aria-expanded",filtreOuvert);};
+
+/* Bandeau Callot : UNE réponse, toujours pour maintenant. Les créneaux coupés à minuit sont recollés. */
+function callotMaintenant(now=new Date()){
+  const jour=n=>iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()+n)), t=now.getHours()*60+now.getMinutes();
+  const I=[];
+  for(let n=-1;n<=20;n++){const c=CALLOT[jour(n)]; if(!c)continue;
+    c.raw.forEach(([a,b])=>{const x=n*1440+cMin(a),y=n*1440+cMin(b),l=I[I.length-1]; if(l&&l.b===x)l.b=y; else I.push({a:x,b:y});});}
+  const h=m=>{const v=((m%1440)+1440)%1440;return v?Math.floor(v/60)+"h"+String(v%60).padStart(2,"0"):"minuit"};
+  const i=I.find(x=>x.b>t);
+  let cl="sans",pt="Île Callot",gr="Voir les horaires";
+  if(i&&i.a<=t){ const reste=i.b-t; cl=reste<=60?"bientot":"ok";
+    pt="Île Callot · "+(reste<=60?"la route ferme bientôt":"route praticable"); gr="Retour avant "+h(i.b); }
+  else if(i){ const n=Math.floor(i.a/1440), d=pd(jour(n));
+    cl="non"; pt="Île Callot · route submergée"+(n===0?"":n===1?" · demain":" · "+JOURS[d.getDay()]+" "+d.getDate());
+    gr="Passage "+h(i.a)+" → "+h(i.b); }
+  const ligne=(n,nom)=>{const c=CALLOT[jour(n)]; if(!c)return ""; const cs=(c.coef||"").split(",").filter(Boolean);
+    return `<p><b>${nom} :</b> ${c.raw.length?c.raw.map(([a,b])=>cH(a)+" → "+cH(b)).join(" et "):"pas de passage"}${cs.length?` <span class="src">(coef. ${cs.join(" et ")}${Math.max(...cs)>=90?", grande marée":""})</span>`:""}</p>`};
+  return {cl,pt,gr,det:ligne(0,"Aujourd'hui")+ligne(1,"Demain")};
+}
+function renderCallotNow(){
+  const c=callotMaintenant(), z=$("#callotNow"), ouvert=z.querySelector("details[open]");
+  z.innerHTML=`<details class="cb ${c.cl}"${ouvert?" open":""}><summary><span><small>${c.pt}</small><b>${c.gr}</b></span></summary><div class="cd">${c.det}
+    <p class="src">Horaires indicatifs, selon la météo. Soyez sur la route 30 min avant la fin du créneau. Source : Mairie de Carantec (Shom).</p>
+    <a href="/callot.html">Tous les horaires de Callot →</a></div></details>`;
+}
+let callotVu="";
+function majCallot(){const c=JSON.stringify(callotMaintenant()); if(c!==callotVu){callotVu=c;renderCallotNow();}}
+setInterval(majCallot,20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)majCallot()});
 
 function renderDay(){
   const dt=pd(sel);
   const label = (sel===TODAY?"aujourd'hui, ":"") + JOURS[dt.getDay()]+" "+dt.getDate()+" "+MOIS[dt.getMonth()];
   $("#dayTitle").textContent = label.charAt(0).toUpperCase()+label.slice(1);
-  // Callot
-  const c=CALLOT[sel];
-  if(c && !onlyC || c && onlyC){
-    const live=sel===TODAY, ci=cInner(sel,live);
-    const et=ci.st?`<div class="etat ${ci.st.ok?"ok":""}">${ci.st.ok?"✅ Route praticable · retour avant "+ci.st.fin:"🌊 Route submergée · prochain passage "+ci.st.next}</div>`:"";
-    $("#callotDay").innerHTML = `<div class="c2"><div class="ch"><div><b>Passage vers l'île Callot</b><br>${ci.gm}</div></div>${et}${ci.body}
-      <small class="src">Horaires indicatifs, selon la météo · source : Mairie de Carantec (Shom)</small></div>`;
-  } else $("#callotDay").innerHTML = sel>"2027-06-30" ? `<div class="c2"><div class="ch"><img src="img/callot.jpg" alt=""><div><b>Passage vers l'île Callot</b></div></div><small class="src">Horaires de juillet à décembre 2027 à venir.</small></div>` : "";
-  // Événements
+  $("#mangerJour").textContent = label.charAt(0).toUpperCase()+label.slice(1);
+  // Événements : Carantec d'abord, les environs ensuite ; cours, marchés des environs et expos repliés
   const {dated,weekly}=eventsFor(sel);
   const periods = PERIODS.filter(p=>sel>=p.from&&sel<=p.to);
-  const D=filt(dated).sort((a,b)=>hm(a.h)-hm(b.h));
-  const W=filt(weekly).sort((a,b)=>hm(a.h)-hm(b.h));
-  const P=filt(periods);
-  let h="";
-  const blocks=[["Matin",0,720],["Après-midi",720,1080],["Soirée",1080,1500]];
-  if(D.length){
-    blocks.forEach(([n,a,b])=>{const l=D.filter(e=>hm(e.h)>=a&&hm(e.h)<b); if(l.length) h+=`<div class="group">${n}</div>`+l.map(evHTML).join("");});
-  } else {
-    h+=`<div class="empty">Pas d'événement ponctuel annoncé ce jour-là${cat||onlyC?" avec ces filtres":""}.<br>Regardez les rendez-vous réguliers et les expos ci-dessous 👇<br><span style="font-size:13px">Vous connaissez un événement ce jour-là ? Écrivez-nous : <a href="mailto:quefaireacarantec@gmail.com">quefaireacarantec@gmail.com</a></span></div>`;
-  }
-  if(W.length) h+=`<div class="group">🔁 Rendez-vous réguliers du ${JOURS[dt.getDay()]}</div>`+W.map(evHTML).join("");
-  if(P.length) h+=`<div class="group">🎨 Expos et animations en cours</div>`+P.map(p=>evHTML({...p,h:"Jusqu'au",f:pd(p.to).getDate()+" "+MC[pd(p.to).getMonth()]})).join("");
+  buildCats([...dated,...weekly,...periods]);
+  const parH=(a,b)=>hm(a.h)-hm(b.h), ici=e=>e.c==="Carantec", dabord=(a,b)=>ici(b)-ici(a);
+  const vedette=e=>ici(e)&&e.k!=="sport"; /* rendez-vous réguliers de Carantec hors sport (ex. marché du jeudi) : dans la liste */
+  const D=filt([...dated,...weekly.filter(vedette)]).sort(parH);
+  const W=filt(weekly.filter(e=>!vedette(e))).sort((a,b)=>dabord(a,b)||parH(a,b));
+  const P=filt(periods).sort(dabord);
+  const A=D.filter(ici), B=D.filter(e=>!ici(e));
+  let h=`<h4 class="zone">À Carantec</h4>`+(A.length?A.map(evHTML).join(""):`<p class="rien">Pas d'événement annoncé à Carantec ce jour-là${cat?" avec ce filtre":""}.</p>`);
+  if(B.length) h+=`<h4 class="zone autour">Autour de Carantec</h4>`+B.map(evHTML).join("");
+  const repli=(t,l)=>l.length?`<details class="repli"${cat?" open":""}><summary>${t} (${l.length})</summary>${l.map(evHTML).join("")}</details>`:"";
+  h+=`<div class="replis">`+repli("🔁 Cours, marchés et rendez-vous réguliers",W)+repli("🎨 Expos et animations en cours",P.map(p=>({...p,h:"Jusqu'au",f:pd(p.to).getDate()+" "+MC[pd(p.to).getMonth()]})))+`</div>`;
   $("#dayList").innerHTML=h;
-  const n=D.length; $("#dayCount").textContent = n? n+" événement"+(n>1?"s":"") : "";
   // Restos (nom et lien cliquables quand un lien vérifié existe)
   const rNom=r=>r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`:esc(r.n);
   const rLien=r=>r.u?`<a class="rl" href="${esc(r.u)}" target="_blank" rel="noopener">🔗 ${esc(r.un||"Site web")}</a>`:"";
@@ -1208,22 +1272,21 @@ function renderCallot(){
   $("#ctable").innerHTML=h;
 }
 
-document.querySelectorAll("button.tab").forEach(t=>t.onclick=()=>{
-  if(t.dataset.go){
-    const j=document.querySelector('.tab[data-tab="jour"]');
-    if(!j.classList.contains("on")) j.click();
-    const el=document.getElementById(t.dataset.go);
-    window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-document.querySelector(".tabs").offsetHeight-10,behavior:"smooth"});
-    return;
-  }
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
-  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===t.dataset.tab));
-  if(t.dataset.tab==="jour") buildStrip();
-  const top=document.querySelector(".tabs").offsetTop; if(window.scrollY>top) window.scrollTo({top});
-});
-$("#onlyC").onchange=e=>{onlyC=e.target.checked;try{localStorage.setItem("qfc",JSON.stringify({onlyC}))}catch(_){}renderDay();};
-
-buildCats(); buildStrip(); renderDay(); renderContinu(); renderWeek(); renderCallot();
+function ouvrirOnglet(id,sansHash){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===id));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===id));
+  if(id==="jour") buildStrip();
+  if(!sansHash) history.replaceState(null,"",id==="jour"?location.pathname:"#"+id);
+  const top=document.querySelector(".hero").offsetHeight; if(window.scrollY>top) window.scrollTo({top});
+}
+function allerA(id){const el=document.getElementById(id);window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-document.querySelector(".tabs").offsetHeight-10,behavior:"smooth"});}
+document.querySelectorAll("button.tab").forEach(t=>t.onclick=()=>ouvrirOnglet(t.dataset.tab));
+document.querySelectorAll("#mNav .chip").forEach(b=>b.onclick=()=>allerA(b.dataset.go));
+const decale=n=>{const d=pd(sel);d.setDate(d.getDate()+n);const x=iso(d);if(x<"2026-11-02"||x>"2027-12-31")return;sel=x;renderDay();};
+$("#jPrev").onclick=()=>decale(-1); $("#jNext").onclick=()=>decale(1);
+majCallot(); buildStrip(); renderDay(); renderContinu(); renderWeek(); renderCallot();
+/* Liens directs : quefaireacarantec.fr/#manger, #callot, #plus */
+{const h=location.hash.slice(1); if(["manger","callot","plus"].includes(h)) ouvrirOnglet(h,true);}
 
 /* Affiches : la grande image n'est chargée qu'au clic */
 (function(){
