@@ -255,13 +255,12 @@ main section{scroll-margin-top:70px}
 .dayhead{align-items:center}
 .dayhead h3{font-size:23px;line-height:1.2}
 .zone{font:700 19px/1.25 Poppins,system-ui,sans-serif;margin:16px 0 8px;color:#b01f68}
-.zone.autour{color:#1f685e;margin-top:24px}
+.zone.autour{color:#1f685e;margin-top:30px}
 .rien{margin:0 0 8px;color:var(--ink2);font-size:14px}
 details.repli{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0 0;padding:0 12px}
 details.repli summary{cursor:pointer;padding:13px 2px;font-weight:600;font-size:14.5px}
 details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
 #dayList .zone+.ev{margin-top:0}
-.replis{margin-top:24px}
 .jnav{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
 .jnav b{flex:1;text-align:center;font-size:15.5px}
 .jnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
@@ -1203,10 +1202,12 @@ function renderDay(){
   const W=filt(weekly.filter(e=>!vedette(e))).sort((a,b)=>dabord(a,b)||parH(a,b));
   const P=filt(periods).sort(dabord);
   const A=D.filter(ici), B=D.filter(e=>!ici(e));
-  let h=`<h4 class="zone">À Carantec</h4>`+(A.length?A.map(evHTML).join(""):`<p class="rien">Pas d'événement annoncé à Carantec ce jour-là${cat?" avec ce filtre":""}.</p>`);
-  if(B.length) h+=`<h4 class="zone autour">Autour de Carantec</h4>`+B.map(evHTML).join("");
   const repli=(t,l)=>l.length?`<details class="repli"${cat?" open":""}><summary>${t} (${l.length})</summary>${l.map(evHTML).join("")}</details>`:"";
-  h+=`<div class="replis">`+repli("🔁 Cours, marchés et rendez-vous réguliers",W)+repli("🎨 Expos et animations en cours",P.map(p=>({...p,h:"Jusqu'au",f:pd(p.to).getDate()+" "+MC[pd(p.to).getMonth()]})))+`</div>`;
+  const PX=P.map(p=>({...p,h:"Jusqu'au",f:pd(p.to).getDate()+" "+MC[pd(p.to).getMonth()]}));
+  /* chaque zone a ses événements, puis ses rendez-vous réguliers et ses expos repliés */
+  const zone=(cl,titre,ou,evs,ok,reg)=>{ const w=W.filter(ok), x=PX.filter(ok); if(cl&&!evs.length&&!w.length&&!x.length) return "";
+    return `<h4 class="zone ${cl}">${titre}</h4>`+(evs.length?evs.map(evHTML).join(""):`<p class="rien">Pas d'événement annoncé ${ou} ce jour-là${cat?" avec ce filtre":""}.</p>`)+repli(reg,w)+repli("🎨 Expos et animations en cours",x); };
+  const h=zone("","À Carantec","à Carantec",A,ici,"🔁 Cours et activités sportives")+zone("autour","Autour de Carantec","autour de Carantec",B,e=>!ici(e),"🔁 Marchés et rendez-vous réguliers");
   $("#dayList").innerHTML=h;
   // Restos (nom et lien cliquables quand un lien vérifié existe)
   const rNom=r=>r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a>`:esc(r.n);
