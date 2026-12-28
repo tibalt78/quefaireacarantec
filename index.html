@@ -1186,7 +1186,7 @@ function callotMaintenant(now=new Date()){
   const i=I.find(x=>x.b>t);
   let cl="sans",pt="Île Callot",gr="Voir les horaires";
   if(i&&i.a<=t){ const reste=i.b-t; cl=reste<=60?"bientot":"ok";
-    pt="Île Callot · "+(reste<=60?"la route ferme bientôt":"route praticable"); gr="Retour avant "+h(i.b); }
+    pt="Île Callot · "+(reste<=60?"route bientôt submergée":"route praticable"); gr="Retour avant "+h(i.b); }
   else if(i){ const n=Math.floor(i.a/1440), d=pd(jour(n));
     cl="non"; pt="Île Callot · route submergée"+(n===0?"":n===1?" · demain":" · "+JOURS[d.getDay()]+" "+d.getDate());
     gr="Passage "+h(i.a)+" → "+h(i.b); }
