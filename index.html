@@ -206,7 +206,7 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
 #bars .r,#bieres .r,#apero .r{border-left:4px solid var(--mag)}
 .group.gcafe{background:transparent;color:#6b6b70;font-size:13px;letter-spacing:.06em;padding:6px 2px;margin-top:22px;border-bottom:1px solid #d8d0c4;border-radius:0}
 .group.gcafe:after{display:none}
-#cafes .r,#cadeaux .r,#beaute .r,#artisans .r{border-left:4px solid #d8d0c4}
+#cafes .r,#cadeaux .r,#beaute .r,#artisans .r,#cadeaux .r{border-left:4px solid #d8d0c4}
 .aff{flex:none;align-self:flex-start;width:64px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eee;cursor:zoom-in;line-height:0}
 .aff img{width:64px;height:auto;aspect-ratio:7/10;object-fit:cover;display:block}
 #lb{position:fixed;inset:0;z-index:99;background:rgba(10,20,30,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;cursor:zoom-out}
@@ -266,7 +266,7 @@ details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
 .jnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
 .plusliens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
 .plusliens a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;font-weight:600;text-decoration:none;color:var(--ink);text-align:center}
-@media(max-width:430px){.tabs .wrap{gap:2px;padding-left:10px;padding-right:10px;justify-content:space-between}.tab{padding:9px 11px;font-size:13.5px}}
+@media(max-width:430px){.tabs .wrap{gap:2px;padding-left:10px;padding-right:10px;justify-content:space-between}.tab{padding:9px 5px;font-size:12px}}
 @media(max-width:350px){.tab{padding:9px 8px;font-size:12.5px}}
 </style>
 </head>
@@ -285,6 +285,7 @@ details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
 <nav class="tabs"><div class="wrap">
   <button class="tab on" data-tab="jour">Agenda</button>
   <button class="tab" data-tab="manger">Manger &amp; boire</button>
+  <button class="tab" data-tab="commerces">Commerces</button>
   <button class="tab" data-tab="callot">Île Callot</button>
   <button class="tab" data-tab="plus">Plus</button>
 </div></nav>
@@ -310,9 +311,6 @@ details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
     <button type="button" class="chip" data-go="huitresTitle">🦪 Huîtres</button>
     <button type="button" class="chip" data-go="barsTitle">🍺 Bars</button>
     <button type="button" class="chip" data-go="aperoTitle">🧺 Apéro</button>
-    <button type="button" class="chip" data-go="cadeauxTitle">🎁 Cadeaux</button>
-    <button type="button" class="chip" data-go="beauteTitle">💆 Bien-être</button>
-    <button type="button" class="chip" data-go="artisansTitle">🎨 Artisans</button>
   </div>
   <div class="group gresto" id="restosTitle">🍽️ Restos ouverts à Carantec</div>
   <div class="restos" id="restos"></div>
@@ -331,15 +329,29 @@ details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
   <div class="group gbar" id="aperoTitle">🧺 Pour l'apéro à la maison</div>
   <p class="sub" style="margin:-4px 0 10px">À acheter pour déguster chez soi.</p>
   <div class="restos" id="apero"></div>
-  <div class="group gcafe" id="cadeauxTitle">🎁 Boutiques et cadeaux</div>
-  <p class="sub" style="margin:-4px 0 10px">Commerces du centre de Carantec, à retrouver en dehors des animations. Horaires : voir sur place ou par téléphone.</p>
+</section>
+
+<!-- COMMERCES : rubrique à part, avec carte (29/12/2026) -->
+<section id="commerces">
+  <h2>Commerces de Carantec</h2>
+  <p class="sub">Boutiques, bien-être et artisans du centre de Carantec. Pour manger et boire, voir l'onglet « Manger &amp; boire ». Horaires : voir sur place ou par téléphone.</p>
+  <div class="row" id="cNav">
+    <button type="button" class="chip on" data-f="tous">Tous</button>
+    <button type="button" class="chip" data-f="cadeaux">🎁 Cadeaux</button>
+    <button type="button" class="chip" data-f="beaute">💆 Bien-être</button>
+    <button type="button" class="chip" data-f="artisans">🎨 Artisans</button>
+  </div>
+  <div id="cmap" style="height:300px;border-radius:14px;border:1px solid var(--line);margin:10px 0 4px;background:#e9efe9"></div>
+  <p class="sub" style="font-size:11.5px;margin:0 0 8px">Fond de carte © OpenStreetMap. Positions d'après les adresses ; « ≈ » = position approximative.</p>
+  <div class="group gpouce" id="cadeauxTitle">🎁 Boutiques et cadeaux</div>
   <div class="restos" id="cadeaux"></div>
-  <div class="group gcafe" id="beauteTitle">💆 Beauté, coiffure et bien-être</div>
+  <div class="group gpouce" id="beauteTitle">💆 Beauté, coiffure et bien-être</div>
   <p class="sub" style="margin:-4px 0 10px">Pour se faire plaisir ou offrir un moment. Horaires et rendez-vous : voir directement auprès des professionnels.</p>
   <div class="restos" id="beaute"></div>
-  <div class="group gcafe" id="artisansTitle">🎨 Artisans et créateurs</div>
+  <div class="group gpouce" id="artisansTitle">🎨 Artisans et créateurs</div>
   <div class="restos" id="artisans"></div>
 </section>
+
 
 <!-- PLUS : associations, proposer, expos, toute l'année -->
 <section id="plus">
@@ -799,29 +811,29 @@ const BIERES = [
 
 // Boutiques et cadeaux (brouillon 29/12/2026 : adresses et téléphones du plan officiel de l'office de tourisme, 2026 ; aucun horaire publié)
 const CADEAUX = [
- {"n": "Comptoir de la Mer", "l": "Boutique d'art, décoration et prêt-à-porter · 1 rue Albert Louppe · 02 98 67 01 85"},
- {"n": "Galerie Différence", "l": "Atelier-boutique · 1 place de la République · 02 98 78 33 19"},
- {"n": "La Passerelle", "l": "Boutique · 10 rue Albert Louppe · 02 98 67 65 23"},
- {"n": "L'Île aux Dames", "l": "Boutique d'art, décoration et prêt-à-porter · 1 rue du Maréchal Foch · 02 98 67 49 69"},
- {"n": "Le Grand Bain", "l": "Librairie-café · livres et idées de cadeaux · 5 pl. Simone Veil · ouvert tous les jours du 19/12 au 3/1 (vacances)", "o": ["", "", "10h–13h30 / 15h–19h", "9h–13h30 / 15h–19h", "10h–13h30 / 15h–19h", "10h–13h30 / 15h–19h", ""], "u": "https://www.librairielegrandbain.com", "un": "Site de la librairie"},
- {"n": "Kalod", "l": "Épicerie fine · idées de cadeaux gourmands · 17 rue Albert-Louppe", "o": ["", "10h–12h30 / 14h30–19h", "10h–12h30 / 14h30–19h", "10h–13h / 14h30–19h", "10h–12h30 / 14h30–19h", "10h–12h30 / 14h30–19h", "10h–12h30"]},
- {"n": "Sylvie Fleurs", "l": "Fleuriste · 24 rue Pasteur · 02 98 67 03 14"}
+ {"n": "Comptoir de la Mer", "l": "Boutique d'art, décoration et prêt-à-porter · 1 rue Albert Louppe · 02 98 67 01 85", "ll": [48.668201, -3.914413]},
+ {"n": "Galerie Différence", "l": "Atelier-boutique · 1 place de la République · 02 98 78 33 19", "ll": [48.669181, -3.915254]},
+ {"n": "La Passerelle", "l": "Boutique · 10 rue Albert Louppe · 02 98 67 65 23", "ll": [48.666997, -3.913758]},
+ {"n": "L'Île aux Dames", "l": "Boutique d'art, décoration et prêt-à-porter · 1 rue du Maréchal Foch · 02 98 67 49 69", "ll": [48.669052, -3.914883]},
+ {"n": "Le Grand Bain", "l": "Librairie-café · livres et idées de cadeaux · 5 pl. Simone Veil · ouvert tous les jours du 19/12 au 3/1 (vacances)", "o": ["", "", "10h–13h30 / 15h–19h", "9h–13h30 / 15h–19h", "10h–13h30 / 15h–19h", "10h–13h30 / 15h–19h", ""], "u": "https://www.librairielegrandbain.com", "un": "Site de la librairie", "ll": [48.66795, -3.91482]},
+ {"n": "Kalod", "l": "Épicerie fine · idées de cadeaux gourmands · 17 rue Albert-Louppe", "o": ["", "10h–12h30 / 14h30–19h", "10h–12h30 / 14h30–19h", "10h–13h / 14h30–19h", "10h–12h30 / 14h30–19h", "10h–12h30 / 14h30–19h", "10h–12h30"], "ll": [48.666958, -3.914005]},
+ {"n": "Sylvie Fleurs", "l": "Fleuriste · 24 rue Pasteur · 02 98 67 03 14", "ll": [48.666954, -3.915692]}
 ];
 
 // Beauté, coiffure, bien-être (brouillon 29/12/2026 : plan officiel de l'office de tourisme 2026 et Planity ; aucun horaire publié)
 const BEAUTE = [
- {"n": "Douce Vague", "l": "Institut, spa et beauté · 10 rue du Maréchal Foch · 02 98 61 53 24"},
- {"n": "Feminity Beauty", "l": "Institut de beauté · 3 rue Amiral Linois · réservation en ligne (Planity)"},
- {"n": "Nouvelle Vague", "l": "Salon de coiffure · 10 rue du Maréchal Foch · 02 98 67 91 56"},
- {"n": "L'Adresse Coiffure", "l": "Salon de coiffure · 4 rue du Maréchal Foch · 02 98 67 00 40"},
- {"n": "Uniks", "l": "Salon de coiffure · 13 rue Pasteur · 02 98 67 03 90"},
- {"n": "Mona Massage", "l": "Massages bien-être · 9 rue Forbin · 06 62 55 09 85"},
- {"n": "Sève et Sens", "l": "Massages bien-être · chemin de Coat Hir · 06 59 92 28 69"},
+ {"n": "Douce Vague", "l": "Institut, spa et beauté · 10 rue du Maréchal Foch · 02 98 61 53 24", "ll": [48.669667, -3.915605]},
+ {"n": "Feminity Beauty", "l": "Institut de beauté · 3 rue Amiral Linois · réservation en ligne (Planity)", "ll": [48.664796, -3.912717]},
+ {"n": "Nouvelle Vague", "l": "Salon de coiffure · 10 rue du Maréchal Foch · 02 98 67 91 56", "ll": [48.669667, -3.915605]},
+ {"n": "L'Adresse Coiffure", "l": "Salon de coiffure · 4 rue du Maréchal Foch · 02 98 67 00 40", "ll": [48.66932, -3.915399]},
+ {"n": "Uniks", "l": "Salon de coiffure · 13 rue Pasteur · 02 98 67 03 90", "ll": [48.667821, -3.915216]},
+ {"n": "Mona Massage", "l": "Massages bien-être · 9 rue Forbin · 06 62 55 09 85", "ll": [48.665002, -3.913897]},
+ {"n": "Sève et Sens", "l": "Massages bien-être · chemin de Coat Hir · 06 59 92 28 69", "ll": [48.657881, -3.918085], "ap": 1},
  {"n": "The Yoga Bay", "l": "Yoga et Yoga & Walk (avec bâtons) · 06 64 97 53 07"}
 ];
 // Artisans et créateurs (plan officiel de l'office de tourisme 2026)
 const ARTISANS = [
- {"n": "Atelier Sylvie Pennec", "l": "Tapissière d'ameublement en décor · 1 route de Henvic · 06 48 71 26 85"},
+ {"n": "Atelier Sylvie Pennec", "l": "Tapissière d'ameublement en décor · 1 route de Henvic · 06 48 71 26 85", "ll": [48.660615, -3.920182]},
  {"n": "Atelier d'artistes Ovtchinnikov", "l": "Peintures et créations textiles · Muriel Rousseau · sur rendez-vous · 07 67 65 09 58"}
 ];
 
@@ -1336,10 +1348,51 @@ function renderCallot(){
   $("#ctable").innerHTML=h;
 }
 
+
+/* Carte des commerces (Leaflet + OpenStreetMap, chargée à l'ouverture de l'onglet) */
+let CMAP=null,CMARK=[],CFILT="tous";
+function chargerLeaflet(cb){
+  if(window.L) return cb();
+  const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);
+  const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=cb;
+  sc.onerror=()=>{$("#cmap").innerHTML='<p class="sub" style="padding:14px">Carte indisponible pour le moment.</p>'};document.head.appendChild(sc);
+}
+function majCarteCommerces(){
+  if(!CMAP) return;
+  CMARK.forEach(m=>CMAP.removeLayer(m.m));
+  const pts=[];
+  CMARK.forEach(m=>{if(CFILT==="tous"||m.g===CFILT){m.m.addTo(CMAP);pts.push(m.m.getLatLng())}});
+  document.querySelectorAll("#commerces .group, #commerces .restos").forEach(el=>{
+    const g=el.id.replace("Title","");const n=["cadeaux","beaute","artisans"].find(x=>g===x||g===x+"Title");
+    if(n) el.hidden=!(CFILT==="tous"||CFILT===n);
+  });
+  if(pts.length>1) CMAP.fitBounds(L.latLngBounds(pts),{padding:[24,24],maxZoom:17});
+}
+function initCarteCommerces(){
+  if(CMAP){CMAP.invalidateSize();return;}
+  chargerLeaflet(()=>{
+    CMAP=L.map("cmap",{scrollWheelZoom:false}).setView([48.6675,-3.9148],16);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(CMAP);
+    const EMO={cadeaux:"🎁",beaute:"💆",artisans:"🎨"};
+    [["cadeaux",CADEAUX],["beaute",BEAUTE],["artisans",ARTISANS]].forEach(([g,arr])=>arr.forEach(r=>{
+      if(!r.ll) return;
+      const ic=L.divIcon({className:"",html:`<div style="font-size:20px;line-height:30px;width:32px;height:32px;text-align:center;background:#fff;border:2px solid #D6246E;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.3)">${EMO[g]}</div>`,iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-14]});
+      const m=L.marker(r.ll,{icon:ic,title:r.n}).bindPopup(`<b>${esc(r.n)}</b><br>${esc(r.l)}${r.ap?"<br><i>≈ position approximative</i>":""}`);
+      CMARK.push({m,g});
+    }));
+    majCarteCommerces();
+  });
+}
+document.querySelectorAll("#cNav .chip").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#cNav .chip").forEach(x=>x.classList.toggle("on",x===b));
+  CFILT=b.dataset.f; majCarteCommerces();
+});
+
 function ouvrirOnglet(id,sansHash){
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===id));
   document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===id));
   if(id==="jour") buildStrip();
+  if(id==="commerces") initCarteCommerces();
   if(!sansHash) history.replaceState(null,"",id==="jour"?location.pathname:"#"+id);
   const top=document.querySelector(".hero").offsetHeight; if(window.scrollY>top) window.scrollTo({top});
 }
@@ -1350,7 +1403,7 @@ const decale=n=>{const d=pd(sel);d.setDate(d.getDate()+n);const x=iso(d);if(x<"2
 $("#jPrev").onclick=()=>decale(-1); $("#jNext").onclick=()=>decale(1);
 majCallot(); buildStrip(); renderDay(); renderContinu(); renderWeek(); renderCallot();
 /* Liens directs : quefaireacarantec.fr/#manger, #callot, #plus */
-{const h=location.hash.slice(1); if(["manger","callot","plus"].includes(h)) ouvrirOnglet(h,true);}
+{const h=location.hash.slice(1); if(["manger","commerces","callot","plus"].includes(h)) ouvrirOnglet(h,true);}
 
 /* Affiches : la grande image n'est chargée qu'au clic */
 (function(){
