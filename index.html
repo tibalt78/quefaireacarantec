@@ -206,7 +206,7 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
 #bars .r,#bieres .r,#apero .r{border-left:4px solid var(--mag)}
 .group.gcafe{background:transparent;color:#6b6b70;font-size:13px;letter-spacing:.06em;padding:6px 2px;margin-top:22px;border-bottom:1px solid #d8d0c4;border-radius:0}
 .group.gcafe:after{display:none}
-#cafes .r,#cadeaux .r{border-left:4px solid #d8d0c4}
+#cafes .r,#cadeaux .r,#beaute .r,#artisans .r{border-left:4px solid #d8d0c4}
 .aff{flex:none;align-self:flex-start;width:64px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eee;cursor:zoom-in;line-height:0}
 .aff img{width:64px;height:auto;aspect-ratio:7/10;object-fit:cover;display:block}
 #lb{position:fixed;inset:0;z-index:99;background:rgba(10,20,30,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;cursor:zoom-out}
@@ -311,6 +311,8 @@ details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
     <button type="button" class="chip" data-go="barsTitle">🍺 Bars</button>
     <button type="button" class="chip" data-go="aperoTitle">🧺 Apéro</button>
     <button type="button" class="chip" data-go="cadeauxTitle">🎁 Cadeaux</button>
+    <button type="button" class="chip" data-go="beauteTitle">💆 Bien-être</button>
+    <button type="button" class="chip" data-go="artisansTitle">🎨 Artisans</button>
   </div>
   <div class="group gresto" id="restosTitle">🍽️ Restos ouverts à Carantec</div>
   <div class="restos" id="restos"></div>
@@ -332,6 +334,11 @@ details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
   <div class="group gcafe" id="cadeauxTitle">🎁 Boutiques et cadeaux</div>
   <p class="sub" style="margin:-4px 0 10px">Commerces du centre de Carantec, à retrouver en dehors des animations. Horaires : voir sur place ou par téléphone.</p>
   <div class="restos" id="cadeaux"></div>
+  <div class="group gcafe" id="beauteTitle">💆 Beauté, coiffure et bien-être</div>
+  <p class="sub" style="margin:-4px 0 10px">Pour se faire plaisir ou offrir un moment. Horaires et rendez-vous : voir directement auprès des professionnels.</p>
+  <div class="restos" id="beaute"></div>
+  <div class="group gcafe" id="artisansTitle">🎨 Artisans et créateurs</div>
+  <div class="restos" id="artisans"></div>
 </section>
 
 <!-- PLUS : associations, proposer, expos, toute l'année -->
@@ -801,6 +808,23 @@ const CADEAUX = [
  {"n": "Sylvie Fleurs", "l": "Fleuriste · 24 rue Pasteur · 02 98 67 03 14"}
 ];
 
+// Beauté, coiffure, bien-être (brouillon 29/12/2026 : plan officiel de l'office de tourisme 2026 et Planity ; aucun horaire publié)
+const BEAUTE = [
+ {"n": "Douce Vague", "l": "Institut, spa et beauté · 10 rue du Maréchal Foch · 02 98 61 53 24"},
+ {"n": "Feminity Beauty", "l": "Institut de beauté · 3 rue Amiral Linois · réservation en ligne (Planity)"},
+ {"n": "Nouvelle Vague", "l": "Salon de coiffure · 10 rue du Maréchal Foch · 02 98 67 91 56"},
+ {"n": "L'Adresse Coiffure", "l": "Salon de coiffure · 4 rue du Maréchal Foch · 02 98 67 00 40"},
+ {"n": "Uniks", "l": "Salon de coiffure · 13 rue Pasteur · 02 98 67 03 90"},
+ {"n": "Mona Massage", "l": "Massages bien-être · 9 rue Forbin · 06 62 55 09 85"},
+ {"n": "Sève et Sens", "l": "Massages bien-être · chemin de Coat Hir · 06 59 92 28 69"},
+ {"n": "The Yoga Bay", "l": "Yoga et Yoga & Walk (avec bâtons) · 06 64 97 53 07"}
+];
+// Artisans et créateurs (plan officiel de l'office de tourisme 2026)
+const ARTISANS = [
+ {"n": "Atelier Sylvie Pennec", "l": "Tapissière d'ameublement en décor · 1 route de Henvic · 06 48 71 26 85"},
+ {"n": "Atelier d'artistes Ovtchinnikov", "l": "Peintures et créations textiles · Muriel Rousseau · sur rendez-vous · 07 67 65 09 58"}
+];
+
 // Huîtres et viviers de Carantec (aucun horaire publié tant qu'il n'est pas confirmé par l'établissement ; relevé 2026-11-24, vérifié 2026-12-17)
 const HUITRES = [
  {"n": "Ets Alain Madec · Prat-ar-Coum", "l": "La Maison de l'Huître · chemin des Huîtres, Pen Al Lann · 02 98 78 30 68", "u": "https://huitres.bzh", "un": "Site", "cmd": "https://huitres.bzh"},
@@ -1267,6 +1291,8 @@ function renderDay(){
   $("#apero").innerHTML = APERO.map(barHTML).join("");
   $("#cafes").innerHTML = CAFES.map(barHTML).join("");
   $("#cadeaux").innerHTML = CADEAUX.map(barHTML).join("");
+  $("#beaute").innerHTML = BEAUTE.map(barHTML).join("");
+  $("#artisans").innerHTML = ARTISANS.map(barHTML).join("");
   $("#huitres").innerHTML = HUITRES.map(r=>`<div class="r${r.cmd?" hcmd":""}"><b>${rNom(r)}</b><span>${esc(r.l)}</span>${r.cmd?`<br><a class="cmd" href="${esc(r.cmd)}" target="_blank" rel="noopener">🛒 Commander en ligne</a>`:""}${rLien(r)}</div>`).join("");
   $("#pouce").innerHTML = POUCE.map(r=>{
     if(!r.o) return `<div class="r"><b>${rNom(r)}</b><span>${esc(r.l)}</span>${rLien(r)}</div>`;
