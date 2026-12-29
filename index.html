@@ -206,7 +206,7 @@ h1,h2,.d .n,.dayhead h3,.wd h4{font-family:Lora,Georgia,serif}
 #bars .r,#bieres .r,#apero .r{border-left:4px solid var(--mag)}
 .group.gcafe{background:transparent;color:#6b6b70;font-size:13px;letter-spacing:.06em;padding:6px 2px;margin-top:22px;border-bottom:1px solid #d8d0c4;border-radius:0}
 .group.gcafe:after{display:none}
-#cafes .r{border-left:4px solid #d8d0c4}
+#cafes .r,#cadeaux .r{border-left:4px solid #d8d0c4}
 .aff{flex:none;align-self:flex-start;width:64px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eee;cursor:zoom-in;line-height:0}
 .aff img{width:64px;height:auto;aspect-ratio:7/10;object-fit:cover;display:block}
 #lb{position:fixed;inset:0;z-index:99;background:rgba(10,20,30,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;cursor:zoom-out}
@@ -310,6 +310,7 @@ details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
     <button type="button" class="chip" data-go="huitresTitle">🦪 Huîtres</button>
     <button type="button" class="chip" data-go="barsTitle">🍺 Bars</button>
     <button type="button" class="chip" data-go="aperoTitle">🧺 Apéro</button>
+    <button type="button" class="chip" data-go="cadeauxTitle">🎁 Cadeaux</button>
   </div>
   <div class="group gresto" id="restosTitle">🍽️ Restos ouverts à Carantec</div>
   <div class="restos" id="restos"></div>
@@ -328,6 +329,9 @@ details.repli .ev{border-width:1px 0 0;border-radius:0;padding:12px 0;margin:0}
   <div class="group gbar" id="aperoTitle">🧺 Pour l'apéro à la maison</div>
   <p class="sub" style="margin:-4px 0 10px">À acheter pour déguster chez soi.</p>
   <div class="restos" id="apero"></div>
+  <div class="group gcafe" id="cadeauxTitle">🎁 Boutiques et cadeaux</div>
+  <p class="sub" style="margin:-4px 0 10px">Commerces du centre de Carantec, à retrouver en dehors des animations. Horaires : voir sur place ou par téléphone.</p>
+  <div class="restos" id="cadeaux"></div>
 </section>
 
 <!-- PLUS : associations, proposer, expos, toute l'année -->
@@ -784,6 +788,15 @@ const APERO = [
 const BIERES = [
  {"n": "La Brasserie Graphique", "l": "Bière de Carantec · sur place ou à emporter · 2 rue du Kelenn", "o": ["", "16h–20h", "16h–20h", "10h30–12h30 / 16h–20h", "16h–20h", "10h30–12h30 / 15h30–20h", ""]},
  {"n": "Osmê", "l": "Microbrasserie · kéfirs · 22 rue Pasteur", "o": ["", "", "", "9h30–12h30", "9h30–12h30 / 15h30–18h", "", ""], "u": "https://brasserieosme.fr", "un": "Site de la brasserie"}
+];
+
+// Boutiques et cadeaux (brouillon 29/12/2026 : adresses et téléphones du plan officiel de l'office de tourisme, 2026 ; aucun horaire publié)
+const CADEAUX = [
+ {"n": "Comptoir de la Mer", "l": "Boutique d'art, décoration et prêt-à-porter · 1 rue Albert Louppe · 02 98 67 01 85"},
+ {"n": "Galerie Différence", "l": "Atelier-boutique · 1 place de la République · 02 98 78 33 19"},
+ {"n": "La Passerelle", "l": "Boutique · 10 rue Albert Louppe · 02 98 67 65 23"},
+ {"n": "L'Île aux Dames", "l": "Boutique d'art, décoration et prêt-à-porter · 1 rue du Maréchal Foch · 02 98 67 49 69"},
+ {"n": "Sylvie Fleurs", "l": "Fleuriste · 24 rue Pasteur · 02 98 67 03 14"}
 ];
 
 // Huîtres et viviers de Carantec (aucun horaire publié tant qu'il n'est pas confirmé par l'établissement ; relevé 2026-11-24, vérifié 2026-12-17)
@@ -1251,6 +1264,7 @@ function renderDay(){
   $("#bieres").innerHTML = BIERES.map(barHTML).join("");
   $("#apero").innerHTML = APERO.map(barHTML).join("");
   $("#cafes").innerHTML = CAFES.map(barHTML).join("");
+  $("#cadeaux").innerHTML = CADEAUX.map(barHTML).join("");
   $("#huitres").innerHTML = HUITRES.map(r=>`<div class="r${r.cmd?" hcmd":""}"><b>${rNom(r)}</b><span>${esc(r.l)}</span>${r.cmd?`<br><a class="cmd" href="${esc(r.cmd)}" target="_blank" rel="noopener">🛒 Commander en ligne</a>`:""}${rLien(r)}</div>`).join("");
   $("#pouce").innerHTML = POUCE.map(r=>{
     if(!r.o) return `<div class="r"><b>${rNom(r)}</b><span>${esc(r.l)}</span>${rLien(r)}</div>`;
